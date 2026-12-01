@@ -23,6 +23,7 @@ createAppKit({
     name: 'Vaultiq',
     description: 'USDT-backed lending platform concept',
     url: 'http://localhost:3000',
+    icons: ['https://vaultiq.reown.appkit.io/favicon.ico']
   },
 
   // Feature your preferred wallets,
