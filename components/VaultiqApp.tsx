@@ -10,6 +10,12 @@ import { formatUnits, type Address } from "viem";
 import { useDisconnect, useReadContract } from "wagmi";
 import { bsc } from "@reown/appkit/networks";
 import { projectId } from "@/config";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  loanRequestSchema,
+  type LoanRequestFormValues,
+} from "@/lib/loan-request-schema";
 
 const money = (n: number): string =>
   `${Math.round(n).toLocaleString("en-US")} USDT`;
@@ -50,20 +56,6 @@ const TELEGRAM_SUPPORT_URL =
   process.env.NEXT_PUBLIC_TELEGRAM_SUPPORT_URL ??
   "https://t.me/YourOfficialTelegram";
 
-function TelegramIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M21.9 4.6 18.7 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3.1c.9-.3 1.7.2 1.4 1.5Z" />
-    </svg>
-  );
-}
-
 export default function VaultiqApp() {
   const [collateral, setCollateral] = useState<number>(1000);
   const [months, setMonths] = useState<number>(1);
@@ -71,6 +63,10 @@ export default function VaultiqApp() {
   const [walletStatus, setWalletStatus] = useState<string>(
     "Choose one of the supported wallets to connect securely.",
   );
+
+  const [supportOpen, setSupportOpen] = useState<boolean>(false);
+  const [supportMessage, setSupportMessage] = useState<string>("");
+  const [supportSuccess, setSupportSuccess] = useState<boolean>(false);
 
   const { open } = useAppKit();
   const { address, isConnected } = useAppKitAccount();
@@ -171,6 +167,105 @@ export default function VaultiqApp() {
     }
   };
 
+  // Loan request handler
+  // const handleLoanRequest = async (
+  //   event: React.FormEvent<HTMLFormElement>,
+  // ): Promise<void> => {
+  //   event.preventDefault();
+
+  //   setIsSubmitting(true);
+  //   setSupportMessage("");
+
+  //   try {
+  //     const response = await fetch("/api/loan-request", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify(loanRequest),
+  //     });
+
+  //     const result: { message?: string } = await response.json();
+
+  //     if (!response.ok) {
+  //       throw new Error(result.message ?? "Unable to submit your request.");
+  //     }
+
+  //     setSupportMessage(
+  //       "Your loan enquiry has been sent successfully. Our loan agent will contact you.",
+  //     );
+
+  //     setLoanRequest({
+  //       username: "",
+  //       amount: "",
+  //       email: "",
+  //       phone: "",
+  //     });
+  //   } catch (error: unknown) {
+  //     setSupportMessage(
+  //       error instanceof Error
+  //         ? error.message
+  //         : "Something went wrong. Please try again.",
+  //     );
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<LoanRequestFormValues>({
+    resolver: zodResolver(loanRequestSchema),
+    defaultValues: {
+      username: "",
+      amount: "",
+      email: "",
+      phone: "",
+    },
+  });
+
+  const handleLoanRequest = async (
+    values: LoanRequestFormValues,
+  ): Promise<void> => {
+    setSupportMessage("");
+    setSupportSuccess(false);
+
+    try {
+      const response = await fetch("/api/loan-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      });
+
+      const result: { message?: string } = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message ?? "Unable to submit your enquiry. Please try again.",
+        );
+      }
+
+      setSupportSuccess(true);
+      setSupportMessage(
+        "Your enquiry has been received. Our loan team will contact you using the details provided.",
+      );
+
+      reset();
+    } catch (error: unknown) {
+      setSupportSuccess(false);
+      setSupportMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
+    }
+  };
+
   return (
     <>
       {/* NAVIGATION */}
@@ -187,12 +282,15 @@ export default function VaultiqApp() {
           <a href="#support">Support</a>
         </nav>
 
-        <button className="navbtn" onClick={handleWalletAction}>
+        {/* <button className="navbtn" onClick={handleWalletAction}>
           {isConnected
             ? isWrongNetwork
               ? "Switch to BSC"
               : shortAddress
             : "Connect wallet"}
+        </button> */}
+        <button className="navbtn" onClick={() => setSupportOpen(true)}>
+          Contact Support
         </button>
       </header>
 
@@ -851,21 +949,208 @@ export default function VaultiqApp() {
               Support
             </a>
 
-            <a
-              href={TELEGRAM_SUPPORT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contact Vaultiq on Telegram"
-              className="text-slate-400 transition hover:text-[#229ED9]"
-            >
-              <TelegramIcon className="h-5 w-5" />
-            </a>
-
             <span>© 2026 Vaultiq concept · All rights reserved</span>
           </div>
         </div>
       </footer>
 
+      {/* CONTACT LOAN AGENT MODAL */}
+
+      {supportOpen && (
+        <div
+          className="wallet-modal"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setSupportOpen(false);
+            }
+          }}
+        >
+          <div
+            className="wallet-dialog support-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="supportTitle"
+          >
+            {/* Close button */}
+            <button
+              className="close"
+              type="button"
+              aria-label="Close support dialog"
+              onClick={() => setSupportOpen(false)}
+            >
+              ×
+            </button>
+
+            {/* Header */}
+            <div className="eyebrow">VAULTIQ CUSTOMER SUPPORT</div>
+
+            <h2 id="supportTitle">Contact Loan Agent</h2>
+
+            <p className="modal-lead">
+              We answer every message from a real person. Submit your loan
+              enquiry and our support team will get back to you.
+            </p>
+
+            {/* Official email */}
+            <div className="support-email">
+              <div className="support-email-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </div>
+
+              <div>
+                <span>OFFICIAL SUPPORT EMAIL</span>
+                <a href="mailto:support@vaultiq.com">support@vaultiq.com</a>
+              </div>
+            </div>
+
+            {/* Form heading */}
+            <div className="support-section-heading">
+              <h3>Loan enquiry details</h3>
+              <p>Provide your information below to get started.</p>
+            </div>
+
+            {/* Loan enquiry form */}
+            <form
+              onSubmit={handleSubmit(handleLoanRequest)}
+              noValidate
+              className="support-form"
+            >
+              {/* Username */}
+              <div className="support-field">
+                <label htmlFor="loan-username">
+                  Username <span>*</span>
+                </label>
+
+                <input
+                  id="loan-username"
+                  type="text"
+                  placeholder="Enter your username"
+                  autoComplete="username"
+                  aria-invalid={Boolean(errors.username)}
+                  {...register("username")}
+                  className={errors.username ? "input-error" : ""}
+                />
+
+                {errors.username && (
+                  <p className="support-error">{errors.username.message}</p>
+                )}
+              </div>
+
+              {/* Amount */}
+              <div className="support-field">
+                <label htmlFor="loan-amount">
+                  Requested loan amount <span>*</span>
+                </label>
+
+                <div className="support-amount-wrapper">
+                  <input
+                    id="loan-amount"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
+                    placeholder="Enter amount"
+                    aria-invalid={Boolean(errors.amount)}
+                    {...register("amount")}
+                    className={errors.amount ? "input-error" : ""}
+                  />
+
+                  <span>USDT</span>
+                </div>
+
+                {errors.amount && (
+                  <p className="support-error">{errors.amount.message}</p>
+                )}
+              </div>
+
+              {/* Email */}
+              <div className="support-field">
+                <label htmlFor="loan-email">
+                  Email address <span>*</span>
+                </label>
+
+                <input
+                  id="loan-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors.email)}
+                  {...register("email")}
+                  className={errors.email ? "input-error" : ""}
+                />
+
+                {errors.email && (
+                  <p className="support-error">{errors.email.message}</p>
+                )}
+              </div>
+
+              {/* Phone */}
+              <div className="support-field">
+                <label htmlFor="loan-phone">
+                  Phone number <span>*</span>
+                </label>
+
+                <input
+                  id="loan-phone"
+                  type="tel"
+                  placeholder="Include your country code"
+                  autoComplete="tel"
+                  aria-invalid={Boolean(errors.phone)}
+                  {...register("phone")}
+                  className={errors.phone ? "input-error" : ""}
+                />
+
+                {errors.phone && (
+                  <p className="support-error">{errors.phone.message}</p>
+                )}
+              </div>
+
+              {/* Submission feedback */}
+              {supportMessage && (
+                <div
+                  className={`support-message ${
+                    supportSuccess ? "success" : "error"
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {supportMessage}
+                </div>
+              )}
+
+              {/* Submit */}
+              <button
+                type="submit"
+                className="btn full support-submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Submitting enquiry..." : "Submit loan enquiry"}
+              </button>
+            </form>
+
+            {/* Disclaimer */}
+            <div className="disclaimer">
+              <strong>Privacy:</strong> Your contact details will be used to
+              respond to your enquiry. Never share your wallet recovery phrase
+              or private keys.
+            </div>
+          </div>
+        </div>
+      )}
+      
       {/* WALLET MODAL */}
       {walletOpen && (
         <div
