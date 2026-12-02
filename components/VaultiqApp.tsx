@@ -16,6 +16,8 @@ import {
   loanRequestSchema,
   type LoanRequestFormValues,
 } from "@/lib/loan-request-schema";
+import { toast } from "sonner";
+import Link from "next/link";
 
 const money = (n: number): string =>
   `${Math.round(n).toLocaleString("en-US")} USDT`;
@@ -251,9 +253,14 @@ export default function VaultiqApp() {
       }
 
       setSupportSuccess(true);
-      setSupportMessage(
-        "Your enquiry has been received. Our loan team will contact you using the details provided.",
-      );
+      // setSupportMessage(
+      //   "Your enquiry has been received. Our loan team will contact you using the details provided.",
+      // );
+      toast.success("Loan enquiry submitted successfully!", {
+        description: "Our loan team will contact you shortly.",
+        duration: 6000,
+      });
+      setSupportOpen(false);
 
       reset();
     } catch (error: unknown) {
@@ -992,9 +999,14 @@ export default function VaultiqApp() {
               enquiry and our support team will get back to you.
             </p>
 
-            {/* Official email */}
-            <div className="support-email">
-              <div className="support-email-icon">
+            {/* Official telegram */}
+            <Link
+              href="https://t.me/vaultiqofficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="support-telegram"
+            >
+              <div className="support-telegram-icon">
                 <svg
                   viewBox="0 0 24 24"
                   width="20"
@@ -1005,16 +1017,18 @@ export default function VaultiqApp() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
+                  <path d="M21.5 3.5 2.8 10.7c-.9.35-.85 1.65.08 1.95l4.8 1.55 1.8 5.1c.3.85 1.4 1.05 2 .35l2.7-3.1 4.75 3.45c.75.55 1.8.15 2-.75L23 4.7c.2-.95-.6-1.55-1.5-1.2Z" />
+                  <path d="m7.7 14.2 10-8.1-6.8 10.3" />
                 </svg>
               </div>
 
               <div>
-                <span>OFFICIAL SUPPORT EMAIL</span>
-                <a href="mailto:support@vaultiq.com">support@vaultiq.com</a>
+                <span>OFFICIAL TELEGRAM </span>
+                {/* <a href="https://t.me/vaultiq" target="_blank" rel="noopener noreferrer"> */}
+                @VaultiqOfficial
+                {/* </a> */}
               </div>
-            </div>
+            </Link>
 
             {/* Form heading */}
             <div className="support-section-heading">
@@ -1150,7 +1164,7 @@ export default function VaultiqApp() {
           </div>
         </div>
       )}
-      
+
       {/* WALLET MODAL */}
       {walletOpen && (
         <div

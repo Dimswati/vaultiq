@@ -604,18 +604,23 @@ footer {
   overflow-y: auto;
 }
 
-.support-email {
+.support-telegram {
   display: flex;
   align-items: center;
   gap: 13px;
   padding: 14px;
   margin: 22px 0;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(45, 212, 191, 0.3);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(45, 212, 191, 0.05);
 }
 
-.support-email-icon {
+/* .support-telegram:hover {
+  border-color: rgba(45, 212, 191, 0.3);
+  background: rgba(45, 212, 191, 0.05);
+} */
+
+.support-telegram-icon {
   display: grid;
   place-items: center;
   width: 40px;
@@ -626,7 +631,7 @@ footer {
   color: #2dd4bf;
 }
 
-.support-email span {
+.support-telegram span {
   display: block;
   margin-bottom: 5px;
   color: #94a3b8;
@@ -634,7 +639,7 @@ footer {
   letter-spacing: 1px;
 }
 
-.support-email a {
+.support-telegram a {
   color: #e2e8f0;
   font-size: 13px;
   font-weight: 600;
