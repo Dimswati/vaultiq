@@ -6,7 +6,8 @@ import {
   useAppKitAccount,
   useAppKitNetwork,
 } from "@reown/appkit/react";
-import { useDisconnect } from "wagmi";
+import { formatUnits, type Address } from "viem";
+import { useDisconnect, useReadContract } from "wagmi";
 import { bsc } from "@reown/appkit/networks";
 import { projectId } from "@/config";
 
@@ -14,6 +15,36 @@ const money = (n: number): string =>
   `${Math.round(n).toLocaleString("en-US")} USDT`;
 
 const BSC_CHAIN_ID = 56;
+
+const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955" as const;
+
+const USDT_ABI = [
+  {
+    type: "function",
+    name: "balanceOf",
+    stateMutability: "view",
+    inputs: [
+      {
+        name: "account",
+        type: "address",
+      },
+    ],
+    outputs: [
+      {
+        name: "",
+        type: "uint256",
+      },
+    ],
+  },
+] as const;
+
+const LOAN_MULTIPLIER = 3;
+
+const formatTokenAmount = (amount: number): string =>
+  new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4,
+  }).format(amount);
 
 const TELEGRAM_SUPPORT_URL =
   process.env.NEXT_PUBLIC_TELEGRAM_SUPPORT_URL ??
@@ -45,6 +76,29 @@ export default function VaultiqApp() {
   const { address, isConnected } = useAppKitAccount();
   const { caipNetwork, chainId, switchNetwork } = useAppKitNetwork();
   const { disconnect } = useDisconnect();
+
+  const {
+    data: usdtBalanceRaw,
+    isLoading: isBalanceLoading,
+    isError: isBalanceError,
+  } = useReadContract({
+    address: USDT_ADDRESS,
+    abi: USDT_ABI,
+    functionName: "balanceOf",
+    args: address ? [address as Address] : undefined,
+    chainId: BSC_CHAIN_ID,
+    query: {
+      enabled:
+        isConnected && Boolean(address) && Number(chainId) === BSC_CHAIN_ID,
+      refetchInterval: 15_000,
+    },
+  });
+
+  const usdtBalance = usdtBalanceRaw
+    ? Number(formatUnits(usdtBalanceRaw, 18))
+    : 0;
+
+  const availableLoan = usdtBalance * LOAN_MULTIPLIER;
 
   const shortAddress = address
     ? `${address.slice(0, 6)}…${address.slice(-4)}`
@@ -144,7 +198,7 @@ export default function VaultiqApp() {
 
       <main>
         {/* HERO */}
-        <section className="wrap hero">
+        {/* <section className="wrap hero">
           <div>
             <div className="eyebrow">USDT-backed lending · BNB Smart Chain</div>
 
@@ -182,6 +236,168 @@ export default function VaultiqApp() {
               <span>Collateral tracking</span>
               <span>Risk disclosures</span>
             </div>
+          </div>
+
+          <div className="visual">
+            <div className="float f1">
+              COLLATERAL ASSET
+              <strong>USDT · BSC</strong>
+            </div>
+
+            <div className="orb">
+              <div className="coin">USDT</div>
+            </div>
+
+            <div className="float f2">
+              VAULTIQ
+              <strong>Digital asset lending</strong>
+            </div>
+          </div>
+        </section> */}
+
+        {/* HERO */}
+        <section className="wrap hero">
+          <div>
+            {!isConnected ? (
+              <>
+                <div className="eyebrow">
+                  USDT-backed lending · BNB Smart Chain
+                </div>
+
+                <h1>
+                  Unlock liquidity.
+                  <br />
+                  <em>Backed by USDT.</em>
+                </h1>
+
+                <p className="lead">
+                  Vaultiq is a proposed USDT lending platform. Connect a
+                  compatible wallet to view your public address, check your USDT
+                  balance and explore your estimated borrowing capacity.
+                </p>
+
+                <div className="actions">
+                  <button className="btn" onClick={() => setWalletOpen(true)}>
+                    Connect wallet
+                  </button>
+
+                  <a className="btn secondary" href="#calculator">
+                    Calculate a loan&nbsp; →
+                  </a>
+                </div>
+
+                <div className="tiny">
+                  USDT-focused · BNB Smart Chain · 5% monthly interest
+                </div>
+
+                <div className="trust">
+                  <span>Transparent pricing</span>
+                  <span>Collateral tracking</span>
+                  <span>Risk disclosures</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="eyebrow">Vaultiq · Your lending dashboard</div>
+
+                <h1>
+                  Welcome back.
+                  <br />
+                  <em>Your assets. Your opportunities.</em>
+                </h1>
+
+                <p className="lead">
+                  Your wallet is connected. View your USDT balance and estimated
+                  borrowing capacity based on your available wallet balance.
+                </p>
+
+                {isWrongNetwork ? (
+                  <div className="card topgap">
+                    <div className="eyebrow">Network required</div>
+                    <h3>Switch to BNB Smart Chain</h3>
+                    <p>
+                      Your wallet is connected, but you need to switch networks
+                      to retrieve your USDT balance.
+                    </p>
+
+                    <button
+                      className="btn"
+                      onClick={() => void switchNetwork(bsc)}
+                    >
+                      Switch network
+                    </button>
+                  </div>
+                ) : isBalanceLoading ? (
+                  <div className="card topgap">
+                    <h3>Loading your wallet balance...</h3>
+                    <p>Retrieving your USDT balance from BNB Smart Chain.</p>
+                  </div>
+                ) : isBalanceError ? (
+                  <div className="card topgap">
+                    <h3>Unable to retrieve balance</h3>
+                    <p>
+                      We couldn't read your USDT balance. Please try again
+                      shortly.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="grid3 topgap">
+                      <article className="card">
+                        <div className="eyebrow">Wallet balance</div>
+                        <h2>{formatTokenAmount(usdtBalance)} USDT</h2>
+                        <p>Your current USDT wallet balance.</p>
+                      </article>
+
+                      <article className="card">
+                        <div className="eyebrow">Collateral value</div>
+                        <h2>${formatTokenAmount(usdtBalance)}</h2>
+                        <p>Indicative value assuming 1 USDT = $1.</p>
+                      </article>
+
+                      <article className="card">
+                        <div className="eyebrow">Potential loan</div>
+                        <h2>{formatTokenAmount(availableLoan)} USDT</h2>
+                        <p>Illustrative amount at 3× collateral.</p>
+                      </article>
+                    </div>
+
+                    {usdtBalance === 0 ? (
+                      <div className="risk topgap">
+                        <strong>No USDT detected.</strong>
+                        Your connected wallet currently has no USDT on BNB Smart
+                        Chain. Add USDT to your wallet to see your estimated
+                        borrowing capacity.
+                      </div>
+                    ) : (
+                      <div className="risk topgap">
+                        <strong>Your borrowing estimate is ready.</strong>
+                        Based on your wallet balance, your illustrative
+                        borrowing capacity is {formatTokenAmount(
+                          availableLoan,
+                        )}{" "}
+                        USDT. Actual borrowing requires collateral deposit,
+                        eligibility checks and approval.
+                      </div>
+                    )}
+                  </>
+                )}
+
+                <div className="tiny topgap">
+                  Connected wallet: {shortAddress}
+                </div>
+
+                <div className="actions">
+                  <a className="btn secondary" href="#loans">
+                    View loan terms →
+                  </a>
+
+                  <a className="btn secondary" href="#calculator">
+                    Loan calculator →
+                  </a>
+                </div>
+              </>
+            )}
           </div>
 
           <div className="visual">
