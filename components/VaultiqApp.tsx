@@ -18,6 +18,7 @@ import {
 } from "@/lib/loan-request-schema";
 import { toast } from "sonner";
 import Link from "next/link";
+import CollateralDeposit from "./CollateralDeposit";
 
 const money = (n: number): string =>
   `${Math.round(n).toLocaleString("en-US")} USDT`;
@@ -485,6 +486,7 @@ export default function VaultiqApp() {
                         eligibility checks and approval.
                       </div>
                     )}
+                    {isConnected && !isWrongNetwork && <CollateralDeposit />}
                   </>
                 )}
 
