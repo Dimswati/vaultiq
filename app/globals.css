@@ -760,3 +760,23 @@ footer {
   background: rgba(239, 68, 68, 0.08);
   color: #fca5a5;
 }
+
+/* Visible only on mobile devices (800px and below) */
+@media (max-width: 800px) {
+  .collateral-deposit-mobile {
+    display: block;
+  }
+  .collateral-deposit-desktop {
+    display: none;
+  }
+}
+
+/* Hidden on screens wider than 800px */
+@media (min-width: 801px) {
+  .collateral-deposit-mobile {
+    display: none;
+  }
+  .collateral-deposit-desktop {
+    display: block;
+  }
+}

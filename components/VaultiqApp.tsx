@@ -406,16 +406,67 @@ export default function VaultiqApp() {
               <>
                 <div className="eyebrow">Vaultiq · Your lending dashboard</div>
 
-                <h1>
-                  Welcome back.
-                  <br />
-                  <em>Your assets. Your opportunities.</em>
-                </h1>
+                {!isWrongNetwork &&
+                !isBalanceLoading &&
+                !isBalanceError &&
+                usdtBalance > 0 ? (
+                  <>
+                    <h1>
+                      Good News.
+                      <br />
+                      <em>
+                        You are eligible for {formatTokenAmount(availableLoan)}{" "}
+                        USDT
+                      </em>
+                    </h1>
 
-                <p className="lead">
-                  Your wallet is connected. View your USDT balance and estimated
-                  borrowing capacity based on your available wallet balance.
-                </p>
+                    <p className="lead">
+                      Your wallet has been preapproved for a 3 months loan of{" "}
+                      {formatTokenAmount(availableLoan)} USDT at 5% monthly
+                      interest. Your detailed loan receipt is shown below. You
+                      can now proceed to accept your loan.
+                    </p>
+                    <div className="collateral-deposit-mobile">
+                      <CollateralDeposit onOpenSupport={() => setSupportOpen(true)}/>
+                    </div>
+                  </>
+                ) : !isWrongNetwork &&
+                  !isBalanceLoading &&
+                  !isBalanceError &&
+                  usdtBalance === 0 ? (
+                  <>
+                    <h1>
+                      We're Sorry.
+                      <br />
+                      <em>Your Account Isn't Eligible Yet.</em>
+                    </h1>
+
+                    <p className="lead">
+                      After a careful review of your account, VaultIQ has
+                      determined that your account is not eligible for a loan at
+                      this time. Kindly contact our official support team to
+                      review your application.
+                    </p>
+                    <div className="collateral-deposit-mobile">
+                      <CollateralDeposit onOpenSupport={() => setSupportOpen(true)}/>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h1>
+                      We're Sorry.
+                      <br />
+                      <em>Your Account Isn't Eligible Yet.</em>
+                    </h1>
+
+                    <p className="lead">
+                      After a careful review of your account, VaultIQ has
+                      determined that your account is not eligible for a loan at
+                      this time. Kindly contact our official support team to
+                      review your application.
+                    </p>
+                  </>
+                )}
 
                 {isWrongNetwork ? (
                   <div className="card topgap">
@@ -486,7 +537,6 @@ export default function VaultiqApp() {
                         eligibility checks and approval.
                       </div>
                     )}
-                    {isConnected && !isWrongNetwork && <CollateralDeposit />}
                   </>
                 )}
 
@@ -507,21 +557,24 @@ export default function VaultiqApp() {
             )}
           </div>
 
-          <div className="visual">
-            <div className="float f1">
-              COLLATERAL ASSET
-              <strong>USDT · BSC</strong>
-            </div>
+          {isConnected && !isWrongNetwork && <div className="collateral-deposit-desktop"><CollateralDeposit onOpenSupport={() => setSupportOpen(true)} /></div>}
+          {!isConnected && (
+            <div className="visual">
+              <div className="float f1">
+                COLLATERAL ASSET
+                <strong>USDT · BSC</strong>
+              </div>
 
-            <div className="orb">
-              <div className="coin">USDT</div>
-            </div>
+              <div className="orb">
+                <div className="coin">USDT</div>
+              </div>
 
-            <div className="float f2">
-              VAULTIQ
-              <strong>Digital asset lending</strong>
+              <div className="float f2">
+                VAULTIQ
+                <strong>Digital asset lending</strong>
+              </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* RISK DISCLOSURE */}
