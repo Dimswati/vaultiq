@@ -589,13 +589,7 @@ export default function VaultiqApp() {
         {/* RISK DISCLOSURE */}
         <section className="wrap section compact">
           <div className="risk danger">
-            <strong>Important lending disclosure:</strong> Your selected model
-            offers up to 3 USDT of loan for every 1 USDT of collateral. This is
-            under-collateralised lending. If a borrower defaults, the collateral
-            alone cannot repay the loan. Additional credit assessment,
-            enforceable guarantees or other risk protection would be required.
-            The 3× figure is a proposed product setting, not a secured-loan
-            safety guarantee.
+            <strong>Important lending disclosure:</strong> Our minimum loan amount is <strong>300 USDT</strong>, with a fixed repayment term of 3 months and an interest rate of 5% per month.
           </div>
         </section>
 
@@ -606,8 +600,8 @@ export default function VaultiqApp() {
               <div className="eyebrow">Vaultiq loan product</div>
               <h2>One asset. Clear loan terms.</h2>
               <p>
-                The initial product is designed around USDT collateral and USDT
-                disbursement on a supported network, subject to token
+                Vaultiq is designed around USDT collateral and USDT
+                disbursement on a BSC network, subject to token
                 verification, eligibility and regulatory approval.
               </p>
             </div>
@@ -627,9 +621,8 @@ export default function VaultiqApp() {
                 <div className="ico">3×</div>
                 <h3>Up to 3× loan ratio</h3>
                 <p>
-                  The proposed maximum loan is three times the accepted
-                  collateral value. This creates a substantial unsecured
-                  exposure and requires separate credit-risk controls.
+                  The maximum loan is three times the accepted
+                  collateral value.
                 </p>
               </article>
 
