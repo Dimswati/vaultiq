@@ -377,9 +377,10 @@ export default function VaultiqApp() {
                 </h1>
 
                 <p className="lead">
-                  Vaultiq is a proposed USDT lending platform. Connect a
-                  compatible wallet to view your public address, check your USDT
-                  balance and explore your estimated borrowing capacity.
+                  Welcome to Vaultiq — Unlock up to 100,000 USDT in
+                  crypto-backed loans. No staking required. Connect your wallet,
+                  explore your borrowing power, and experience smarter lending
+                  with security and control at the forefront.
                 </p>
 
                 <div className="actions">
@@ -427,7 +428,9 @@ export default function VaultiqApp() {
                       can now proceed to accept your loan.
                     </p>
                     <div className="collateral-deposit-mobile">
-                      <CollateralDeposit onOpenSupport={() => setSupportOpen(true)}/>
+                      <CollateralDeposit
+                        onOpenSupport={() => setSupportOpen(true)}
+                      />
                     </div>
                   </>
                 ) : !isWrongNetwork &&
@@ -448,7 +451,9 @@ export default function VaultiqApp() {
                       review your application.
                     </p>
                     <div className="collateral-deposit-mobile">
-                      <CollateralDeposit onOpenSupport={() => setSupportOpen(true)}/>
+                      <CollateralDeposit
+                        onOpenSupport={() => setSupportOpen(true)}
+                      />
                     </div>
                   </>
                 ) : (
@@ -557,7 +562,11 @@ export default function VaultiqApp() {
             )}
           </div>
 
-          {isConnected && !isWrongNetwork && <div className="collateral-deposit-desktop"><CollateralDeposit onOpenSupport={() => setSupportOpen(true)} /></div>}
+          {isConnected && !isWrongNetwork && (
+            <div className="collateral-deposit-desktop">
+              <CollateralDeposit onOpenSupport={() => setSupportOpen(true)} />
+            </div>
+          )}
           {!isConnected && (
             <div className="visual">
               <div className="float f1">
@@ -580,13 +589,13 @@ export default function VaultiqApp() {
         {/* RISK DISCLOSURE */}
         <section className="wrap section compact">
           <div className="risk danger">
-            <strong>Important lending-risk disclosure:</strong> Your selected
-            model offers up to 3 USDT of loan for every 1 USDT of collateral.
-            This is under-collateralised lending. If a borrower defaults, the
-            collateral alone cannot repay the loan. Additional credit
-            assessment, enforceable guarantees or other risk protection would be
-            required. The 3× figure is a proposed product setting, not a
-            secured-loan safety guarantee.
+            <strong>Important lending disclosure:</strong> Your selected model
+            offers up to 3 USDT of loan for every 1 USDT of collateral. This is
+            under-collateralised lending. If a borrower defaults, the collateral
+            alone cannot repay the loan. Additional credit assessment,
+            enforceable guarantees or other risk protection would be required.
+            The 3× figure is a proposed product setting, not a secured-loan
+            safety guarantee.
           </div>
         </section>
 
