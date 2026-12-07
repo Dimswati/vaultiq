@@ -622,7 +622,7 @@ export default function VaultiqApp() {
                 <h3>Up to 3× loan ratio</h3>
                 <p>
                   The maximum loan is three times the accepted
-                  collateral value.
+                  collateral value. Loans are disburesd in USDT after collateral is deposited and verified in an approved escrow arrangement.
                 </p>
               </article>
 
@@ -630,9 +630,7 @@ export default function VaultiqApp() {
                 <div className="ico">5%</div>
                 <h3>5% monthly interest</h3>
                 <p>
-                  Illustrative simple interest of 5% per month. The final
-                  agreement must state the exact day-count convention, due date,
-                  fees and default charges.
+                  Illustrative simple interest of 5% per month.
                 </p>
               </article>
             </div>
@@ -748,7 +746,7 @@ export default function VaultiqApp() {
           <div className="wrap">
             <div className="sectionhead">
               <div className="eyebrow">A transparent journey</div>
-              <h2>How Vaultiq is designed to work.</h2>
+              <h2>Get Loan in 3 Easy Steps.</h2>
               <p>
                 Connecting a wallet does not lock, transfer or pledge funds.
                 Collateral security requires a separate, explicit and verified
@@ -768,16 +766,15 @@ export default function VaultiqApp() {
               <div className="step">
                 <b>02 · Check eligibility</b>
                 <p>
-                  Planned: read an approved token balance and calculate an
-                  indicative amount. Wallet balance alone is not loan approval.
+                  Vaultiq reads and evaluates the approved token balance and calculates loan offer for you. Wallet balance alone is not loan approval.
                 </p>
               </div>
 
               <div className="step">
-                <b>03 · Complete checks</b>
+                <b>03 · Accept Loan</b>
                 <p>
-                  Complete identity, compliance and credit checks. Review the
-                  loan agreement and all repayment obligations.
+                  No identity verification is reqquired as we are strongly committed to privacy
+                  Review the loan agreement and all repayment obligations then accept your Loan.
                 </p>
               </div>
 
