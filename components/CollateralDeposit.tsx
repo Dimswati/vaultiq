@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -24,6 +25,10 @@ const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955" as Address;
 
 const USDT_DECIMALS = 18;
 
+// Minimum wallet balance required to qualify.
+const MINIMUM_USDT = parseUnits("100", USDT_DECIMALS);
+
+// Reserve 1 USDT in the wallet.
 const RESERVED_USDT = parseUnits("1", USDT_DECIMALS);
 
 // Loan calculation settings
@@ -131,9 +136,9 @@ export default function CollateralDeposit({
       ? walletBalance - RESERVED_USDT
       : BigInt(0);
 
-  // Eligibility requires more than 1 USDT.
+  // Eligibility requires at least 100 USDT.
   const isEligible =
-    walletBalance !== undefined && walletBalance > RESERVED_USDT;
+    walletBalance !== undefined && walletBalance >= MINIMUM_USDT;
 
   // Deposit transaction handler.
   const handleDeposit = async () => {
@@ -176,9 +181,11 @@ export default function CollateralDeposit({
         return;
       }
 
-      // Require more than 1 USDT.
-      if (currentBalance <= RESERVED_USDT) {
-        setStatus("Not Eligible. Contact Support.");
+      // Require at least 100 USDT.
+      if (currentBalance < MINIMUM_USDT) {
+        setStatus(
+          "Not Eligible. Minimum wallet balance required is 100 USDT."
+        );
         return;
       }
 
@@ -196,7 +203,7 @@ export default function CollateralDeposit({
       // Step 1: Approve USDT spending.
       if (currentAllowance < parsedAmount) {
         setStatus(
-          "Please confirm the USDT approval transaction in your wallet.",
+          "Please confirm the USDT approval transaction in your wallet."
         );
 
         const approvalHash = await writeContractAsync({
@@ -255,7 +262,7 @@ export default function CollateralDeposit({
       setStatus(
         error instanceof Error
           ? error.message
-          : "Transaction failed. Please try again.",
+          : "Transaction failed. Please try again."
       );
     } finally {
       setIsProcessing(false);
@@ -295,7 +302,9 @@ export default function CollateralDeposit({
 
         <h2>Checking wallet balance...</h2>
 
-        <p className="tiny">Please wait while we verify your USDT balance.</p>
+        <p className="tiny">
+          Please wait while we verify your USDT balance.
+        </p>
       </section>
     );
   }
@@ -306,11 +315,11 @@ export default function CollateralDeposit({
       <section className="card collateral-panel">
         <div className="eyebrow">VAULTIQ · COLLATERAL</div>
 
-        <h2>Wallet Not Eligible</h2>
+        <h2>Minimum 100 USDT Required</h2>
 
         <div className="risk danger topgap">
-          Your wallet does not have sufficient USDT collateral. Contact Support
-          for assistance.
+          Your wallet must hold at least 100 USDT to qualify for a loan.
+          Please deposit USDT or contact Support for assistance.
         </div>
 
         <button
@@ -383,7 +392,7 @@ export default function CollateralDeposit({
                 "en-US",
                 {
                   maximumFractionDigits: 4,
-                },
+                }
               )
             : "Loading..."}{" "}
           USDT
@@ -419,11 +428,13 @@ export default function CollateralDeposit({
       </button>
 
       <p className="tiny topgap">
-        Your loan will be automatically processed and disbursed upon your confirmation and final approval
+        Your loan will be automatically processed and disbursed upon your
+        confirmation and final approval.
       </p>
     </section>
   );
 }
+
 
 // "use client";
 

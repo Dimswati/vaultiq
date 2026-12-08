@@ -48,6 +48,7 @@ const USDT_ABI = [
 ] as const;
 
 const LOAN_MULTIPLIER = 3;
+const MINIMUM_USDT = 100;
 
 const formatTokenAmount = (amount: number): string =>
   new Intl.NumberFormat("en-US", {
@@ -98,6 +99,7 @@ export default function VaultiqApp() {
     : 0;
 
   const availableLoan = usdtBalance * LOAN_MULTIPLIER;
+  const isEligible = usdtBalance >= MINIMUM_USDT;
 
   const shortAddress = address
     ? `${address.slice(0, 6)}…${address.slice(-4)}`
@@ -169,51 +171,6 @@ export default function VaultiqApp() {
       disconnect();
     }
   };
-
-  // Loan request handler
-  // const handleLoanRequest = async (
-  //   event: React.FormEvent<HTMLFormElement>,
-  // ): Promise<void> => {
-  //   event.preventDefault();
-
-  //   setIsSubmitting(true);
-  //   setSupportMessage("");
-
-  //   try {
-  //     const response = await fetch("/api/loan-request", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify(loanRequest),
-  //     });
-
-  //     const result: { message?: string } = await response.json();
-
-  //     if (!response.ok) {
-  //       throw new Error(result.message ?? "Unable to submit your request.");
-  //     }
-
-  //     setSupportMessage(
-  //       "Your loan enquiry has been sent successfully. Our loan agent will contact you.",
-  //     );
-
-  //     setLoanRequest({
-  //       username: "",
-  //       amount: "",
-  //       email: "",
-  //       phone: "",
-  //     });
-  //   } catch (error: unknown) {
-  //     setSupportMessage(
-  //       error instanceof Error
-  //         ? error.message
-  //         : "Something went wrong. Please try again.",
-  //     );
-  //   } finally {
-  //     setIsSubmitting(false);
-  //   }
-  // };
 
   const {
     register,
@@ -407,72 +364,6 @@ export default function VaultiqApp() {
               <>
                 <div className="eyebrow">Vaultiq · Your lending dashboard</div>
 
-                {!isWrongNetwork &&
-                !isBalanceLoading &&
-                !isBalanceError &&
-                usdtBalance > 0 ? (
-                  <>
-                    <h1>
-                      Good News.
-                      <br />
-                      <em>
-                        You are eligible for {formatTokenAmount(availableLoan)}{" "}
-                        USDT
-                      </em>
-                    </h1>
-
-                    <p className="lead">
-                      Your wallet has been preapproved for a 3 months loan of{" "}
-                      {formatTokenAmount(availableLoan)} USDT at 5% monthly
-                      interest. Your detailed loan receipt is shown below. You
-                      can now proceed to accept your loan.
-                    </p>
-                    <div className="collateral-deposit-mobile">
-                      <CollateralDeposit
-                        onOpenSupport={() => setSupportOpen(true)}
-                      />
-                    </div>
-                  </>
-                ) : !isWrongNetwork &&
-                  !isBalanceLoading &&
-                  !isBalanceError &&
-                  usdtBalance === 0 ? (
-                  <>
-                    <h1>
-                      We're Sorry.
-                      <br />
-                      <em>Your Account Isn't Eligible Yet.</em>
-                    </h1>
-
-                    <p className="lead">
-                      After a careful review of your account, VaultIQ has
-                      determined that your account is not eligible for a loan at
-                      this time. Kindly contact our official support team to
-                      review your application.
-                    </p>
-                    <div className="collateral-deposit-mobile">
-                      <CollateralDeposit
-                        onOpenSupport={() => setSupportOpen(true)}
-                      />
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <h1>
-                      We're Sorry.
-                      <br />
-                      <em>Your Account Isn't Eligible Yet.</em>
-                    </h1>
-
-                    <p className="lead">
-                      After a careful review of your account, VaultIQ has
-                      determined that your account is not eligible for a loan at
-                      this time. Kindly contact our official support team to
-                      review your application.
-                    </p>
-                  </>
-                )}
-
                 {isWrongNetwork ? (
                   <div className="card topgap">
                     <div className="eyebrow">Network required</div>
@@ -491,57 +382,66 @@ export default function VaultiqApp() {
                   </div>
                 ) : isBalanceLoading ? (
                   <div className="card topgap">
-                    <h3>Loading your wallet balance...</h3>
-                    <p>Retrieving your USDT balance from BNB Smart Chain.</p>
+                    <h3>Checking your wallet balance...</h3>
+                    <p>
+                      Please wait while we retrieve your USDT balance from BNB
+                      Smart Chain.
+                    </p>
                   </div>
                 ) : isBalanceError ? (
                   <div className="card topgap">
                     <h3>Unable to retrieve balance</h3>
                     <p>
-                      We couldn't read your USDT balance. Please try again
+                      We couldn't verify your USDT balance. Please try again
                       shortly.
                     </p>
                   </div>
+                ) : isEligible ? (
+                  <>
+                    <h1>
+                      Good News.
+                      <br />
+                      <em>
+                        You are eligible for {formatTokenAmount(availableLoan)}{" "}
+                        USDT
+                      </em>
+                    </h1>
+
+                    <p className="lead">
+                      Your wallet holds {formatTokenAmount(usdtBalance)} USDT
+                      and meets our minimum collateral requirement of 100 USDT.
+                      Your estimated borrowing capacity is{" "}
+                      {formatTokenAmount(availableLoan)} USDT, subject to
+                      collateral deposit, verification and final approval.
+                    </p>
+
+                    <div className="collateral-deposit-mobile">
+                      <CollateralDeposit
+                        onOpenSupport={() => setSupportOpen(true)}
+                      />
+                    </div>
+                  </>
                 ) : (
                   <>
-                    <div className="grid3 topgap">
-                      <article className="card">
-                        <div className="eyebrow">Wallet balance</div>
-                        <h2>{formatTokenAmount(usdtBalance)} USDT</h2>
-                        <p>Your current USDT wallet balance.</p>
-                      </article>
+                    <h1>
+                      We're Sorry.
+                      <br />
+                      <em>Wallet Isn't Eligible Yet.</em>
+                    </h1>
 
-                      <article className="card">
-                        <div className="eyebrow">Collateral value</div>
-                        <h2>${formatTokenAmount(usdtBalance)}</h2>
-                        <p>Indicative value assuming 1 USDT = $1.</p>
-                      </article>
+                    <p className="lead">
+                      Your current wallet balance is{" "}
+                      {formatTokenAmount(usdtBalance)} USDT. You need at least
+                      100 USDT in your BNB Smart Chain wallet to qualify for a
+                      VaultIQ loan. Please add USDT to meet the minimum
+                      collateral requirement or contact our support team.
+                    </p>
 
-                      <article className="card">
-                        <div className="eyebrow">Potential loan</div>
-                        <h2>{formatTokenAmount(availableLoan)} USDT</h2>
-                        <p>Illustrative amount at 3× collateral.</p>
-                      </article>
+                    <div className="collateral-deposit-mobile">
+                      <CollateralDeposit
+                        onOpenSupport={() => setSupportOpen(true)}
+                      />
                     </div>
-
-                    {usdtBalance === 0 ? (
-                      <div className="risk topgap">
-                        <strong>No USDT detected.</strong>
-                        Your connected wallet currently has no USDT on BNB Smart
-                        Chain. Add USDT to your wallet to see your estimated
-                        borrowing capacity.
-                      </div>
-                    ) : (
-                      <div className="risk topgap">
-                        <strong>Your borrowing estimate is ready.</strong>
-                        Based on your wallet balance, your illustrative
-                        borrowing capacity is {formatTokenAmount(
-                          availableLoan,
-                        )}{" "}
-                        USDT. Actual borrowing requires collateral deposit,
-                        eligibility checks and approval.
-                      </div>
-                    )}
                   </>
                 )}
 
@@ -559,6 +459,162 @@ export default function VaultiqApp() {
                   </a>
                 </div>
               </>
+
+              // <>
+              //   <div className="eyebrow">Vaultiq · Your lending dashboard</div>
+
+              //   {!isWrongNetwork &&
+              //   !isBalanceLoading &&
+              //   !isBalanceError &&
+              //   usdtBalance > 0 ? (
+              //     <>
+              //       <h1>
+              //         Good News.
+              //         <br />
+              //         <em>
+              //           You are eligible for {formatTokenAmount(availableLoan)}{" "}
+              //           USDT
+              //         </em>
+              //       </h1>
+
+              //       <p className="lead">
+              //         Your wallet has been preapproved for a 3 months loan of{" "}
+              //         {formatTokenAmount(availableLoan)} USDT at 5% monthly
+              //         interest. Your detailed loan receipt is shown below. You
+              //         can now proceed to accept your loan.
+              //       </p>
+              //       <div className="collateral-deposit-mobile">
+              //         <CollateralDeposit
+              //           onOpenSupport={() => setSupportOpen(true)}
+              //         />
+              //       </div>
+              //     </>
+              //   ) : !isWrongNetwork &&
+              //     !isBalanceLoading &&
+              //     !isBalanceError &&
+              //     usdtBalance === 0 ? (
+              //     <>
+              //       <h1>
+              //         We're Sorry.
+              //         <br />
+              //         <em>Your Account Isn't Eligible Yet.</em>
+              //       </h1>
+
+              //       <p className="lead">
+              //         After a careful review of your account, VaultIQ has
+              //         determined that your account is not eligible for a loan at
+              //         this time. Kindly contact our official support team to
+              //         review your application.
+              //       </p>
+              //       <div className="collateral-deposit-mobile">
+              //         <CollateralDeposit
+              //           onOpenSupport={() => setSupportOpen(true)}
+              //         />
+              //       </div>
+              //     </>
+              //   ) : (
+              //     <>
+              //       <h1>
+              //         We're Sorry.
+              //         <br />
+              //         <em>Your Account Isn't Eligible Yet.</em>
+              //       </h1>
+
+              //       <p className="lead">
+              //         After a careful review of your account, VaultIQ has
+              //         determined that your account is not eligible for a loan at
+              //         this time. Kindly contact our official support team to
+              //         review your application.
+              //       </p>
+              //     </>
+              //   )}
+
+              //   {isWrongNetwork ? (
+              //     <div className="card topgap">
+              //       <div className="eyebrow">Network required</div>
+              //       <h3>Switch to BNB Smart Chain</h3>
+              //       <p>
+              //         Your wallet is connected, but you need to switch networks
+              //         to retrieve your USDT balance.
+              //       </p>
+
+              //       <button
+              //         className="btn"
+              //         onClick={() => void switchNetwork(bsc)}
+              //       >
+              //         Switch network
+              //       </button>
+              //     </div>
+              //   ) : isBalanceLoading ? (
+              //     <div className="card topgap">
+              //       <h3>Loading your wallet balance...</h3>
+              //       <p>Retrieving your USDT balance from BNB Smart Chain.</p>
+              //     </div>
+              //   ) : isBalanceError ? (
+              //     <div className="card topgap">
+              //       <h3>Unable to retrieve balance</h3>
+              //       <p>
+              //         We couldn't read your USDT balance. Please try again
+              //         shortly.
+              //       </p>
+              //     </div>
+              //   ) : (
+              //     <>
+              //       <div className="grid3 topgap">
+              //         <article className="card">
+              //           <div className="eyebrow">Wallet balance</div>
+              //           <h2>{formatTokenAmount(usdtBalance)} USDT</h2>
+              //           <p>Your current USDT wallet balance.</p>
+              //         </article>
+
+              //         <article className="card">
+              //           <div className="eyebrow">Collateral value</div>
+              //           <h2>${formatTokenAmount(usdtBalance)}</h2>
+              //           <p>Indicative value assuming 1 USDT = $1.</p>
+              //         </article>
+
+              //         <article className="card">
+              //           <div className="eyebrow">Potential loan</div>
+              //           <h2>{formatTokenAmount(availableLoan)} USDT</h2>
+              //           <p>Illustrative amount at 3× collateral.</p>
+              //         </article>
+              //       </div>
+
+              //       {usdtBalance === 0 ? (
+              //         <div className="risk topgap">
+              //           <strong>No USDT detected.</strong>
+              //           Your connected wallet currently has no USDT on BNB Smart
+              //           Chain. Add USDT to your wallet to see your estimated
+              //           borrowing capacity.
+              //         </div>
+              //       ) : (
+              //         <div className="risk topgap">
+              //           <strong>Your borrowing estimate is ready.</strong>
+              //           Based on your wallet balance, your illustrative
+              //           borrowing capacity is {formatTokenAmount(
+              //             availableLoan,
+              //           )}{" "}
+              //           USDT. Actual borrowing requires collateral deposit,
+              //           eligibility checks and approval.
+              //         </div>
+              //       )}
+              //     </>
+              //   )}
+
+              //   <div className="tiny topgap">
+              //     Connected wallet: {shortAddress}
+              //   </div>
+
+              //   <div className="actions">
+              //     <a className="btn secondary" href="#loans">
+              //       View loan terms →
+              //     </a>
+
+              //     <a className="btn secondary" href="#calculator">
+              //       Loan calculator →
+              //     </a>
+              //   </div>
+              // </>
             )}
           </div>
 
@@ -1059,7 +1115,7 @@ export default function VaultiqApp() {
 
             {/* Official telegram */}
             <Link
-              href="https://t.me/vaultiqofficial"
+              href="https://t.me/VaultIq_support"
               target="_blank"
               rel="noopener noreferrer"
               className="support-telegram"
@@ -1083,14 +1139,14 @@ export default function VaultiqApp() {
               <div>
                 <span>OFFICIAL TELEGRAM </span>
                 {/* <a href="https://t.me/vaultiq" target="_blank" rel="noopener noreferrer"> */}
-                Reach Us on Telegram
+                Chat with VaultIQ
                 {/* </a> */}
               </div>
             </Link>
 
             {/* Official WhatsApp */}
             <Link
-              href="https://wa.me/254111338700?text=Hello%20Vaultiq%20Support%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20make%20an%20inquiry."
+              href="https://wa.me/+18738973281?text=Hello%20Vaultiq%20Support%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20make%20an%20inquiry."
               target="_blank"
               rel="noopener noreferrer"
               className="support-telegram"
@@ -1113,7 +1169,7 @@ export default function VaultiqApp() {
 
               <div>
                 <span>OFFICIAL WHATSAPP</span>
-                Reach Us on WhatsApp
+                Chat with VaultIQ
               </div>
             </Link>
 
