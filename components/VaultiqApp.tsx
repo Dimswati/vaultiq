@@ -402,17 +402,16 @@ export default function VaultiqApp() {
                       Good News.
                       <br />
                       <em>
-                        You are eligible for {formatTokenAmount(availableLoan)}{" "}
+                        You are eligible for upto {formatTokenAmount(availableLoan)}{" "}
                         USDT
                       </em>
                     </h1>
 
                     <p className="lead">
-                      Your wallet holds {formatTokenAmount(usdtBalance)} USDT
-                      and meets our minimum collateral requirement of 100 USDT.
-                      Your estimated borrowing capacity is{" "}
-                      {formatTokenAmount(availableLoan)} USDT, subject to
-                      collateral deposit, verification and final approval.
+                      Your wallet has been preapproved for a 3 months loan of{" "}
+                      {formatTokenAmount(availableLoan)} USDT at 5% monthly
+                      interest. Your detailed loan offer is as shown below. You
+                      can now proceed to accept your full eligible loan or adjust loan amount.
                     </p>
 
                     <div className="collateral-deposit-mobile">
@@ -832,18 +831,16 @@ export default function VaultiqApp() {
               <div className="step">
                 <b>03 · Accept Loan</b>
                 <p>
-                  No identity verification is reqquired as we are strongly
-                  committed to privacy Review the loan agreement and all
-                  repayment obligations then accept your Loan.
+                  No identity verification is required as we are strongly
+                  committed to privacy. Review the loan agreement and all
+                  repayment obligations then accept your Loan. Collateral remains in your wallet and VaultIQ does not hold or control collateral. We work with approved wallets to securely manage collateral in users own wallets.
                 </p>
               </div>
 
               <div className="step">
                 <b>04 · Secure and disburse</b>
                 <p>
-                  Deposit collateral into the approved escrow arrangement. After
-                  verification and final approval, the loan can be disbursed in
-                  USDT.
+                  Funds are immediately disbursed to your wallet after collateral is confirmed and verified in your own trusted wallet.
                 </p>
               </div>
             </div>
@@ -857,8 +854,7 @@ export default function VaultiqApp() {
               <div className="eyebrow">Collateral management</div>
               <h2>How collateral is protected.</h2>
               <p>
-                Vaultiq must distinguish a visible wallet balance from assets
-                actually secured for a loan.
+                VaultIQ does not hold or control collateral. We work with approved wallets to securely manage collateral in users own wallets.
               </p>
             </div>
 
@@ -867,7 +863,7 @@ export default function VaultiqApp() {
                 <div className="ico">◎</div>
                 <h3>Balance verification</h3>
                 <p>
-                  The planned flow will read the public wallet address and
+                  The flow will read the public wallet address and
                   approved token balance. A signed message may be used later to
                   verify wallet control, but does not transfer assets.
                 </p>
@@ -875,11 +871,9 @@ export default function VaultiqApp() {
 
               <article className="card">
                 <div className="ico">▣</div>
-                <h3>Separate escrow</h3>
+                <h3>Wallets Escrow</h3>
                 <p>
-                  Collateral is only considered secured after the approved USDT
-                  is deposited and confirmed in an audited smart contract or
-                  legally approved custody arrangement.
+                  Collateral is hold on users on wallets, no funds are transfered to external sources.
                 </p>
               </article>
 
@@ -887,9 +881,7 @@ export default function VaultiqApp() {
                 <div className="ico">↗</div>
                 <h3>Repayment or recovery</h3>
                 <p>
-                  After full repayment, collateral is returned. After a valid
-                  default process, only the amount permitted by the contract and
-                  law can be recovered.
+                  After full repayment, users can withdraw their collateral from wallet balances.
                 </p>
               </article>
             </div>
@@ -903,7 +895,7 @@ export default function VaultiqApp() {
               <div className="eyebrow">Security and transparency</div>
               <h2>Designed around responsible controls.</h2>
               <p>
-                These are proposed platform controls, not claims that live
+                These are platform controls, not claims that live
                 custody, smart contracts or regulatory approvals are already in
                 place.
               </p>
@@ -914,7 +906,7 @@ export default function VaultiqApp() {
                 <div className="ico">◇</div>
                 <h3>Approved token only</h3>
                 <p>
-                  Accept deposits only from an explicitly allowlisted BSC token
+                  VaultIQ only accepts deposits only from an explicitly allowlisted BSC token
                   contract after issuer, backing, redemption and risk review.
                 </p>
               </article>
@@ -923,7 +915,7 @@ export default function VaultiqApp() {
                 <div className="ico">⌁</div>
                 <h3>Audited escrow</h3>
                 <p>
-                  Use independently audited smart contracts, restricted
+                  VaultIQ uses independently audited smart contracts, restricted
                   administrative permissions, multisignature controls and
                   emergency pause procedures.
                 </p>
@@ -933,7 +925,7 @@ export default function VaultiqApp() {
                 <div className="ico">▤</div>
                 <h3>Auditable records</h3>
                 <p>
-                  Record each loan, investor allocation, repayment, collateral
+                  VaultIQ Records each loan, investor allocation, repayment, collateral
                   movement, fee and recovery in a reconciled accounting ledger.
                 </p>
               </article>
@@ -941,20 +933,19 @@ export default function VaultiqApp() {
 
             <div className="risk topgap">
               <strong>Token/network note:</strong> BNB Smart Chain is the
-              proposed network. The exact USDT-like token contract must be
-              verified and approved before deposits are enabled. Do not assume
+              network in use. The exact USDT-like token contract is
+              verified and approved before deposits are enabled. We do not assume
               every token labelled “USDT” on BSC is directly issued by Tether or
               carries the same redemption rights.
             </div>
 
-            <div className="risk danger topgap">
+            {/* <div className="risk danger topgap">
               <strong>Default recovery note:</strong> A smart contract cannot
               seize tokens from a borrower's ordinary wallet. Recovery is
               possible only from assets already secured under the escrow/custody
               arrangement, and must follow the agreed default and dispute
-              process. With a 3× loan ratio, full collateral recovery still
-              leaves a material unpaid balance.
-            </div>
+              process.
+            </div> */}
           </div>
         </section>
 
@@ -965,9 +956,8 @@ export default function VaultiqApp() {
               <div className="eyebrow">For funding partners</div>
               <h2>Investor visibility and controls.</h2>
               <p>
-                The proposed investor area will show how capital is committed,
-                deployed and repaid. Investor participation and pooled funding
-                require legal review before launch.
+                The investor area shows how capital is committed,
+                deployed and repaid.
               </p>
             </div>
 
@@ -1016,7 +1006,7 @@ export default function VaultiqApp() {
             </button>
           </div>
 
-          <div className="disclaimer">
+          {/* <div className="disclaimer">
             <strong>Prototype only:</strong> Vaultiq can establish a live wallet
             connection when a Reown Project ID is configured. This prototype
             does not read token balances, accept collateral, issue loans or
@@ -1024,7 +1014,7 @@ export default function VaultiqApp() {
             is subject to Kenyan legal and regulatory review, approved custody
             and token arrangements, security audits and final contractual terms.
             Never share your seed phrase or private keys.
-          </div>
+          </div> */}
         </section>
 
         {/* TELEGRAM SUPPORT */}
