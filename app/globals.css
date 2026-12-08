@@ -87,7 +87,7 @@ button {
 .links a:hover {
   color: white;
 }
-.navbtn,
+
 .btn {
   border: 0;
   border-radius: 10px;
@@ -103,6 +103,13 @@ button {
   border: 1px solid #365273;
   box-shadow: none;
 }
+.btn.navbtn {
+  border: 1px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  cursor: pointer;
+}
+/* #365273 */
 .hero {
   padding: 82px 0 65px;
   display: grid;

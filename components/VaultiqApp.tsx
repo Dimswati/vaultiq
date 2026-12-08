@@ -297,7 +297,7 @@ export default function VaultiqApp() {
               : shortAddress
             : "Connect wallet"}
         </button> */}
-        <button className="navbtn" onClick={() => setSupportOpen(true)}>
+        <button className="btn navbtn" onClick={() => setSupportOpen(true)}>
           Contact Support
         </button>
       </header>
@@ -377,10 +377,10 @@ export default function VaultiqApp() {
                 </h1>
 
                 <p className="lead">
-                  Welcome to Vaultiq — Unlock up to 100,000 USDT in
-                  crypto-backed loans. No staking required. Connect your wallet,
-                  explore your borrowing power, and experience smarter lending
-                  with security and control at the forefront.
+                  Access up to 100,000 USDT in crypto-backed loans. No staking
+                  required. Connect your wallet, explore your borrowing power,
+                  and experience smarter lending with security and control at
+                  the forefront.
                 </p>
 
                 <div className="actions">
@@ -589,7 +589,9 @@ export default function VaultiqApp() {
         {/* RISK DISCLOSURE */}
         <section className="wrap section compact">
           <div className="risk danger">
-            <strong>Important lending disclosure:</strong> Our minimum loan amount is <strong>300 USDT</strong>, with a fixed repayment term of 3 months and an interest rate of 5% per month.
+            <strong>Important lending disclosure:</strong> Our minimum loan
+            amount is <strong>300 USDT</strong>, with a fixed repayment term of
+            3 months and an interest rate of 5% per month.
           </div>
         </section>
 
@@ -600,9 +602,9 @@ export default function VaultiqApp() {
               <div className="eyebrow">Vaultiq loan product</div>
               <h2>One asset. Clear loan terms.</h2>
               <p>
-                Vaultiq is designed around USDT collateral and USDT
-                disbursement on a BSC network, subject to token
-                verification, eligibility and regulatory approval.
+                Vaultiq is designed around USDT collateral and USDT disbursement
+                on a BSC network, subject to token verification, eligibility and
+                regulatory approval.
               </p>
             </div>
 
@@ -621,17 +623,16 @@ export default function VaultiqApp() {
                 <div className="ico">3×</div>
                 <h3>Up to 3× loan ratio</h3>
                 <p>
-                  The maximum loan is three times the accepted
-                  collateral value. Loans are disburesd in USDT after collateral is deposited and verified in an approved escrow arrangement.
+                  The maximum loan is three times the accepted collateral value.
+                  Loans are disburesd in USDT after collateral is deposited and
+                  verified in an approved escrow arrangement.
                 </p>
               </article>
 
               <article className="card">
                 <div className="ico">5%</div>
                 <h3>5% monthly interest</h3>
-                <p>
-                  Illustrative simple interest of 5% per month.
-                </p>
+                <p>Illustrative simple interest of 5% per month.</p>
               </article>
             </div>
           </div>
@@ -766,15 +767,18 @@ export default function VaultiqApp() {
               <div className="step">
                 <b>02 · Check eligibility</b>
                 <p>
-                  Vaultiq reads and evaluates the approved token balance and calculates loan offer for you. Wallet balance alone is not loan approval.
+                  Vaultiq reads and evaluates the approved token balance and
+                  calculates loan offer for you. Wallet balance alone is not
+                  loan approval.
                 </p>
               </div>
 
               <div className="step">
                 <b>03 · Accept Loan</b>
                 <p>
-                  No identity verification is reqquired as we are strongly committed to privacy
-                  Review the loan agreement and all repayment obligations then accept your Loan.
+                  No identity verification is reqquired as we are strongly
+                  committed to privacy Review the loan agreement and all
+                  repayment obligations then accept your Loan.
                 </p>
               </div>
 
@@ -1079,8 +1083,37 @@ export default function VaultiqApp() {
               <div>
                 <span>OFFICIAL TELEGRAM </span>
                 {/* <a href="https://t.me/vaultiq" target="_blank" rel="noopener noreferrer"> */}
-                @VaultiqOfficial
+                Reach Us on Telegram
                 {/* </a> */}
+              </div>
+            </Link>
+
+            {/* Official WhatsApp */}
+            <Link
+              href="https://wa.me/254111338700?text=Hello%20Vaultiq%20Support%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20make%20an%20inquiry."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="support-telegram"
+            >
+              <div className="support-telegram-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z" />
+                  <path d="M9 8.5c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.1.8-.4 1.1-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-1.8-1-.9-1.8-2-2.2-3.1-.3-.9-.1-1.8.6-2.7Z" />
+                </svg>
+              </div>
+
+              <div>
+                <span>OFFICIAL WHATSAPP</span>
+                Reach Us on WhatsApp
               </div>
             </Link>
 
