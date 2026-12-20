@@ -6,7 +6,7 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
   title: "Vaultiq — Unlock Liquidity. Unlock Potential.",
   description:
-    "USDT-backed lending platform on BNB Smart Chain.",
+    "Credit against your crypto balance.",
 };
 
 export default function RootLayout({
