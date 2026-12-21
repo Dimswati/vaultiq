@@ -143,7 +143,7 @@ export default function LandingPage() {
           </nav>
 
           <Link
-            href="/dashboard"
+            href="/connect"
             className="hidden items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-[11px] font-bold text-[#07100d] transition hover:bg-cyan-300 sm:flex"
           >
             Connect wallet
@@ -182,7 +182,7 @@ export default function LandingPage() {
                 Contact support
               </a>
               <Link
-                href="/dashboard"
+                href="/connect"
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-bold text-[#07100d]"
               >
@@ -232,7 +232,7 @@ export default function LandingPage() {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/dashboard"
+              href="/connect"
               className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-xs font-bold text-[#07100d] transition hover:bg-cyan-300"
             >
               Connect wallet <ArrowUpRight size={15} />
@@ -1006,7 +1006,7 @@ export default function LandingPage() {
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
-                href="/dashboard"
+                href="/connect"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-xs font-bold text-[#07100d] transition hover:bg-cyan-300"
               >
                 Connect wallet <ArrowUpRight size={15} />
