@@ -493,8 +493,8 @@ export default function DashboardPage() {
   const ethAmount = ethBalance?.value;
   const usdtAmount = usdtBalance as bigint | undefined;
 
-  const hasEthBalance = ethAmount !== undefined && ethAmount > 0n;
-  const hasUsdtBalance = usdtAmount !== undefined && usdtAmount > 0n;
+  const hasEthBalance = ethAmount !== undefined && ethAmount > BigInt(0);
+  const hasUsdtBalance = usdtAmount !== undefined && usdtAmount > BigInt(0);
   const hasEligibleBalance = hasEthBalance || hasUsdtBalance;
 
   // Automatically select an asset that has a balance.
