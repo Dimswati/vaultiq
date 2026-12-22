@@ -36,32 +36,32 @@ const faqs = [
   {
     question: "How does borrowing work?",
     answer:
-      "Connect your wallet through the dashboard to view your USDT balance on BNB Smart Chain (BEP-20). You can then review indicative lending information and submit an enquiry. Any financing is subject to eligibility checks, verification and formal approval.",
+      "Connect your wallet, review the live eligibility result and lending terms returned by the service, use the full available borrowing capacity and confirm the request.",
   },
   {
     question: "Is there a minimum balance?",
     answer:
-      "The proposed individual facility has a minimum eligible USDT balance of $500. The proposed business facility has a $10,000 minimum. These are indicative requirements and may change following review.",
+      "Yes. Individual borrowing requires a minimum balance of 500 USD held in a single eligible asset. Business borrowing requires a minimum balance of 10,000 USD held in a single eligible asset. The lending service may apply additional eligibility criteria.",
   },
   {
     question: "How is my borrowing limit calculated?",
     answer:
-      "The illustrative borrowing limit is calculated using your eligible USDT balance and the proposed facility ratio. Actual borrowing capacity depends on the lending provider's assessment and applicable terms.",
+      "Once your selected asset meets the 500 USD minimum balance, the lending service calculates your limit from the current account data, supported assets, market prices and the active lending policy",
   },
   {
     question: "Do I need collateral?",
     answer:
-      "The proposed facilities are designed around USDT-backed lending on BNB Smart Chain. The precise collateral requirements, custody arrangements and any security arrangements must be confirmed in formal lending documentation before proceeding.",
+      "No collateral is required under the current VaultIQ lending policy",
   },
   {
     question: "Are there any fees?",
     answer:
-      "Any applicable fees, interest, repayment obligations and other charges must be disclosed and confirmed before you accept a financing agreement. Do not rely on illustrative figures as a final quote.",
+      "Any applicable application, processing or repayment fees are returned by the lending service and shown before confirmation.",
   },
   {
     question: "Is my wallet safe?",
     answer:
-      "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet should not require you to disclose your recovery phrase or private keys. Always verify wallet connection requests and never share your recovery phrase.",
+      "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet does not require you to disclose your recovery phrase or private keys.",
   },
 ];
 
@@ -756,31 +756,31 @@ export default function LandingPage() {
                 number: "1",
                 title: "Connect your wallet",
                 description:
-                  "Connect through the dashboard using a supported wallet on BNB Smart Chain. The dashboard is designed to read your public BEP-20 USDT balance only.",
+                  "Connect read-only through WalletConnect. We use your public wallet data to calculate eligibility; no recovery phrase or private key is ever requested",
               },
               {
                 number: "2",
                 title: "Choose your loan type",
                 description:
-                  "Explore the proposed individual or business facility based on your financing needs.",
+                  "Pick the facility that fits your needs: Individual for personal borrowing or Business for larger operating cash-flow needs.",
               },
               {
                 number: "3",
                 title: "See your indicative capacity",
                 description:
-                  "Your supported BEP-20 USDT balance can be displayed with an indicative USD value and proposed borrowing calculations.",
+                  "Your supported BEP-20 USDT balance on the BNB Smart Chain network is valued in USD and tested against the selected facility's minimum — $500 for individual borrowing, $10,000 for business.",
               },
               {
                 number: "4",
                 title: "Review the economics",
                 description:
-                  "Examine the applicable interest rate, compounding method, loan duration, repayment schedule and any fees.",
+                  "See the rate, compounding cadence, term, repayment schedule, late/default provisions and the full amount due before you confirm.",
               },
               {
                 number: "5",
                 title: "Submit an enquiry for review",
                 description:
-                  "If you wish to proceed, submit an enquiry. Any potential financing requires eligibility checks, verification and formal approval.",
+                  "After the engine calculates the three exact release amounts, approve tranche 1, then tranche 2, then tranche 3. Each approved release goes to the same connected wallet.",
               },
             ].map((step) => (
               <div
