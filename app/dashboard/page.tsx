@@ -1,431 +1,24 @@
-// "use client";
-
-// import { useEffect } from "react";
-// import Link from "next/link";
-// import { useRouter } from "next/navigation";
-// import {
-//   useAccount,
-//   useBalance,
-//   useReadContract,
-// } from "wagmi";
-// import { formatUnits } from "viem";
-// import {
-//   Wallet,
-//   History,
-//   ShieldCheck,
-//   ArrowUpRight,
-//   TrendingUp,
-//   ExternalLink,
-//   Coins,
-// } from "lucide-react";
-
-// const USDT_ADDRESS = "0xdAC17F958D2ee523a2206206994597C13D831ec7" as const;
-
-// const USDT_ABI = [
-//   {
-//     name: "balanceOf",
-//     type: "function",
-//     stateMutability: "view",
-//     inputs: [{ name: "account", type: "address" }],
-//     outputs: [{ name: "", type: "uint256" }],
-//   },
-// ] as const;
-
-// export default function DashboardPage() {
-//   const router = useRouter();
-
-//   const { address, isConnected, chainId } = useAccount();
-
-//   // Redirect users who have not connected their wallet.
-//   useEffect(() => {
-//     if (!isConnected) {
-//       router.replace("/connect");
-//     }
-//   }, [isConnected, router]);
-
-//   // Ethereum ETH balance.
-//   const {
-//     data: ethBalance,
-//     isLoading: ethLoading,
-//   } = useBalance({
-//     address,
-//     chainId: 1,
-//     query: {
-//       enabled: Boolean(address),
-//     },
-//   });
-
-//   // Ethereum USDT balance.
-//   const {
-//     data: usdtBalance,
-//     isLoading: usdtLoading,
-//   } = useReadContract({
-//     address: USDT_ADDRESS,
-//     abi: USDT_ABI,
-//     functionName: "balanceOf",
-//     args: address ? [address] : undefined,
-//     chainId: 1,
-//     query: {
-//       enabled: Boolean(address) && chainId === 1,
-//     },
-//   });
-
-//   if (!isConnected) {
-//     return (
-//       <main className="min-h-screen bg-[#070809] flex items-center justify-center">
-//         <div className="text-center">
-//           <div className="w-10 h-10 border-2 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin mx-auto mb-4" />
-//           <p className="text-sm text-slate-400">
-//             Redirecting to wallet connection...
-//           </p>
-//         </div>
-//       </main>
-//     );
-//   }
-
-//   const isCorrectNetwork = chainId === 1;
-
-//   const ethAmount = ethBalance
-//     ? Number(formatUnits(ethBalance.value, ethBalance.decimals))
-//     : 0;
-
-//   const usdtAmount =
-//     usdtBalance !== undefined
-//       ? Number(formatUnits(usdtBalance, 6))
-//       : 0;
-
-//   const formatAmount = (value: number, decimals = 4) =>
-//     value.toLocaleString("en-US", {
-//       minimumFractionDigits: 2,
-//       maximumFractionDigits: decimals,
-//     });
-
-//   return (
-//     <main className="min-h-screen bg-[#070809] text-white">
-//       <div className="mx-auto max-w-[1450px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
-
-//         {/* Welcome section */}
-//         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-//           <div>
-//             <p className="mb-2 text-sm font-medium text-cyan-400">
-//               Vaultiq Dashboard
-//             </p>
-
-//             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-//               Welcome back
-//             </h1>
-
-//             <p className="mt-2 text-sm text-slate-400">
-//               Monitor your wallet and manage your lending enquiries.
-//             </p>
-//           </div>
-
-//           <div className="flex items-center gap-2 text-xs text-slate-400">
-//             <span
-//               className={`h-2 w-2 rounded-full ${
-//                 isCorrectNetwork ? "bg-emerald-400" : "bg-amber-400"
-//               }`}
-//             />
-//             {isCorrectNetwork ? "Ethereum Mainnet" : "Wrong network"}
-//           </div>
-//         </div>
-
-//         {/* Wrong network warning */}
-//         {!isCorrectNetwork && (
-//           <div className="mb-8 flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4">
-//             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-
-//             <div>
-//               <h3 className="text-sm font-semibold text-amber-300">
-//                 Unsupported network
-//               </h3>
-
-//               <p className="mt-1 text-xs leading-5 text-slate-400">
-//                 Please switch your wallet to Ethereum Mainnet to view your
-//                 ETH and USDT balances correctly.
-//               </p>
-//             </div>
-//           </div>
-//         )}
-
-//         {/* Wallet balance cards */}
-//         <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-
-//           {/* ETH card */}
-//           <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#17191c] via-[#121719] to-[#101113] p-6">
-//             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-cyan-400/[0.07] blur-3xl" />
-
-//             <div className="relative">
-//               <div className="mb-8 flex items-center justify-between">
-//                 <div className="flex items-center gap-3">
-//                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10">
-//                     <Coins className="h-5 w-5 text-cyan-400" />
-//                   </div>
-
-//                   <div>
-//                     <p className="text-sm font-medium text-white">
-//                       Ethereum Balance
-//                     </p>
-//                     <p className="text-xs text-slate-500">ETH</p>
-//                   </div>
-//                 </div>
-
-//                 <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
-//                   ETH
-//                 </span>
-//               </div>
-
-//               <p className="text-3xl font-semibold tracking-tight">
-//                 {ethLoading
-//                   ? "Loading..."
-//                   : isCorrectNetwork
-//                     ? formatAmount(ethAmount)
-//                     : "—"}
-//                 <span className="ml-2 text-base font-medium text-slate-400">
-//                   ETH
-//                 </span>
-//               </p>
-
-//               <p className="mt-2 text-xs text-slate-500">
-//                 Your available Ethereum wallet balance
-//               </p>
-//             </div>
-//           </div>
-
-//           {/* USDT card */}
-//           <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101113] p-6">
-//             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-emerald-400/[0.05] blur-3xl" />
-
-//             <div className="relative">
-//               <div className="mb-8 flex items-center justify-between">
-//                 <div className="flex items-center gap-3">
-//                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10">
-//                     <Wallet className="h-5 w-5 text-emerald-400" />
-//                   </div>
-
-//                   <div>
-//                     <p className="text-sm font-medium text-white">
-//                       Tether Balance
-//                     </p>
-//                     <p className="text-xs text-slate-500">USDT</p>
-//                   </div>
-//                 </div>
-
-//                 <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-400">
-//                   USDT
-//                 </span>
-//               </div>
-
-//               <p className="text-3xl font-semibold tracking-tight">
-//                 {usdtLoading
-//                   ? "Loading..."
-//                   : isCorrectNetwork
-//                     ? formatAmount(usdtAmount, 2)
-//                     : "—"}
-//                 <span className="ml-2 text-base font-medium text-slate-400">
-//                   USDT
-//                 </span>
-//               </p>
-
-//               <p className="mt-2 text-xs text-slate-500">
-//                 Your available USDT wallet balance
-//               </p>
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* Account overview */}
-//         <div className="mb-8 rounded-2xl border border-white/[0.07] bg-[#101113] p-6">
-//           <div className="mb-6 flex items-center justify-between">
-//             <div>
-//               <h2 className="text-base font-semibold text-white">
-//                 Account Overview
-//               </h2>
-
-//               <p className="mt-1 text-xs text-slate-500">
-//                 Your connected wallet information
-//               </p>
-//             </div>
-
-//             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10">
-//               <Wallet className="h-5 w-5 text-cyan-400" />
-//             </div>
-//           </div>
-
-//           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-//             <div>
-//               <p className="text-xs text-slate-500">ETH Balance</p>
-//               <p className="mt-2 text-lg font-semibold text-white">
-//                 {isCorrectNetwork && !ethLoading
-//                   ? `${formatAmount(ethAmount)} ETH`
-//                   : "—"}
-//               </p>
-//             </div>
-
-//             <div>
-//               <p className="text-xs text-slate-500">USDT Balance</p>
-//               <p className="mt-2 text-lg font-semibold text-white">
-//                 {isCorrectNetwork && !usdtLoading
-//                   ? `${formatAmount(usdtAmount, 2)} USDT`
-//                   : "—"}
-//               </p>
-//             </div>
-
-//             <div>
-//               <p className="text-xs text-slate-500">Connected Network</p>
-//               <p className="mt-2 text-lg font-semibold text-white">
-//                 {isCorrectNetwork ? "Ethereum Mainnet" : "Unsupported"}
-//               </p>
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* Borrowing overview */}
-//         <div className="mb-8 rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#151a1c] to-[#101113] p-6 sm:p-8">
-//           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-//             <div className="max-w-xl">
-//               <div className="mb-3 flex items-center gap-2">
-//                 <TrendingUp className="h-5 w-5 text-cyan-400" />
-//                 <span className="text-sm font-medium text-cyan-300">
-//                   Lending
-//                 </span>
-//               </div>
-
-//               <h2 className="text-xl font-semibold text-white sm:text-2xl">
-//                 Unlock liquidity with Vaultiq
-//               </h2>
-
-//               <p className="mt-2 text-sm leading-6 text-slate-400">
-//                 Explore borrowing options using your crypto assets.
-//                 Review the available terms and submit a lending enquiry.
-//               </p>
-//             </div>
-
-//             <Link
-//               href="/dashboard/borrow"
-//               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#07100d] transition hover:bg-cyan-300"
-//             >
-//               Explore borrowing
-//               <ArrowUpRight className="h-4 w-4" />
-//             </Link>
-//           </div>
-//         </div>
-
-//         {/* Security and activity */}
-//         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-
-//           {/* Security */}
-//           <div className="rounded-2xl border border-white/[0.07] bg-[#101113] p-6">
-//             <div className="mb-5 flex items-center justify-between">
-//               <div className="flex items-center gap-3">
-//                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10">
-//                   <ShieldCheck className="h-5 w-5 text-cyan-400" />
-//                 </div>
-
-//                 <div>
-//                   <h3 className="text-sm font-semibold text-white">
-//                     Account Security
-//                   </h3>
-
-//                   <p className="mt-1 text-xs text-slate-500">
-//                     Manage your account security
-//                   </p>
-//                 </div>
-//               </div>
-
-//               <Link
-//                 href="/dashboard/security"
-//                 className="text-slate-500 transition hover:text-cyan-400"
-//                 aria-label="Manage security"
-//               >
-//                 <ExternalLink className="h-4 w-4" />
-//               </Link>
-//             </div>
-
-//             <p className="text-sm leading-6 text-slate-400">
-//               Keep your wallet secure and review your account security
-//               settings.
-//             </p>
-
-//             <Link
-//               href="/dashboard/security"
-//               className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 transition hover:text-cyan-300"
-//             >
-//               Manage security
-//               <ArrowUpRight className="h-4 w-4" />
-//             </Link>
-//           </div>
-
-//           {/* Recent activity */}
-//           <div className="rounded-2xl border border-white/[0.07] bg-[#101113] p-6">
-//             <div className="mb-5 flex items-center justify-between">
-//               <div className="flex items-center gap-3">
-//                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10">
-//                   <History className="h-5 w-5 text-cyan-400" />
-//                 </div>
-
-//                 <div>
-//                   <h3 className="text-sm font-semibold text-white">
-//                     Recent Activity
-//                   </h3>
-
-//                   <p className="mt-1 text-xs text-slate-500">
-//                     Your latest account activity
-//                   </p>
-//                 </div>
-//               </div>
-
-//               <Link
-//                 href="/dashboard/activity"
-//                 className="text-slate-500 transition hover:text-cyan-400"
-//                 aria-label="View all activity"
-//               >
-//                 <ExternalLink className="h-4 w-4" />
-//               </Link>
-//             </div>
-
-//             <p className="text-sm leading-6 text-slate-400">
-//               Your account activity will appear here as you use Vaultiq.
-//             </p>
-
-//             <Link
-//               href="/dashboard/activity"
-//               className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 transition hover:text-cyan-300"
-//             >
-//               View all activity
-//               <ArrowUpRight className="h-4 w-4" />
-//             </Link>
-//           </div>
-//         </div>
-
-//         {/* Footer */}
-//         <div className="mt-10 border-t border-white/[0.06] pt-6">
-//           <p className="text-center text-xs text-slate-600">
-//             © {new Date().getFullYear()} Vaultiq. All rights reserved.
-//           </p>
-//         </div>
-
-//       </div>
-//     </main>
-//   );
-// }
-
-
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAccount, useReadContract } from "wagmi";
 import { formatUnits } from "viem";
 import {
+  formatCurrency,
+  formatToken,
+  MINIMUM_BALANCE,
+  LOAN_MULTIPLIER,
+} from "@/config/utils";
+
+import {
   ShieldCheck,
   ArrowUpRight,
   TrendingUp,
-  ExternalLink,
   Coins,
-  Wallet,
   History,
+  ChevronRight,
 } from "lucide-react";
 
 const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955" as const;
@@ -440,19 +33,6 @@ const USDT_ABI = [
     outputs: [{ name: "", type: "uint256" }],
   },
 ] as const;
-
-function formatToken(value: bigint | undefined, decimals: number) {
-  if (value === undefined) return "—";
-
-  return Number(formatUnits(value, decimals)).toLocaleString("en-US", {
-    maximumFractionDigits: 4,
-  });
-}
-
-function shortenAddress(address?: string) {
-  if (!address) return "";
-  return `${address.slice(0, 6)}...${address.slice(-4)}`;
-}
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -476,6 +56,18 @@ export default function DashboardPage() {
       refetchInterval: 15_000,
     },
   });
+
+  const balance = useMemo(() => {
+    if (typeof usdtBalance !== "bigint") return 0;
+
+    return Number(formatUnits(usdtBalance, 18));
+  }, [usdtBalance]);
+
+  const eligible = balance >= MINIMUM_BALANCE;
+
+  const availableToBorrow = eligible ? balance * LOAN_MULTIPLIER : 0;
+
+  const remainingBalance = Math.max(MINIMUM_BALANCE - balance, 0);
 
   useEffect(() => {
     if (!isConnected) {
@@ -539,95 +131,114 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Wallet summary */}
-        <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-          {/* Main wallet card */}
-          <div className="relative overflow-hidden rounded-[22px] border border-cyan-400/20 bg-gradient-to-br from-[#17191c] via-[#121719] to-[#101113] p-6 sm:p-8">
-            <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-cyan-400/[0.07] blur-3xl" />
+        <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          {/* Main borrowing card */}
+          <div className="relative overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-[#101b29] via-[#10151d] to-[#101216] p-5 sm:p-7">
+            <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-cyan-400/[0.07] blur-3xl" />
 
             <div className="relative">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-slate-400">Connected wallet</p>
-                  <p className="mt-1 text-sm font-semibold text-white">
-                    {shortenAddress(address)}
-                  </p>
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400/10">
+                  <Coins size={16} className="text-cyan-400" />
                 </div>
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08]">
-                  <Wallet size={19} className="text-cyan-400" />
-                </div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Available to borrow
+                </p>
               </div>
 
-              <div className="mb-7 mt-10">
-                <p className="text-xs text-slate-400">USDT wallet balance</p>
-                <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                  <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                    {usdtLoading
-                      ? "Loading..."
-                      : usdtError || !isCorrectNetwork
-                        ? "Unavailable"
-                        : formatToken(usdtAmount, 18)}
-                  </h3>
-                  <span className="text-sm font-semibold text-cyan-300">
-                    USDT
-                  </span>
-                </div>
+              <div className="mt-6">
+                <p className="text-4xl font-bold tracking-tight text-cyan-300 sm:text-5xl">
+                  {usdtLoading ? "..." : formatCurrency(availableToBorrow)}
+                </p>
+
+                <p className="mt-2 text-xs text-slate-400">
+                  Indicative borrowing limit based on your USDT balance.
+                </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
-                <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isCorrectNetwork ? "bg-cyan-400" : "bg-amber-400"
-                    }`}
-                  />
-                  BNB Smart Chain
-                </div>
+              <div className="my-6 h-px bg-white/[0.07]" />
+
+              <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                <span className="font-semibold text-white">
+                  {formatCurrency(balance)}
+                </span>
+                <span className="text-slate-500">Qualifying balance</span>
+
+                <span className="text-slate-600">×</span>
+
+                <span className="font-semibold text-white">
+                  {LOAN_MULTIPLIER}.0
+                </span>
+                <span className="text-slate-500">Multiplier</span>
+
+                <span className="text-slate-600">=</span>
+
+                <span className="font-semibold text-cyan-300">
+                  {formatCurrency(availableToBorrow)}
+                </span>
+                <span className="text-slate-500">Limit</span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  type="button"
+                  href="/dashboard/borrow"
+                  className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2 text-xs font-bold text-[#07100d] transition hover:bg-cyan-300"
+                >
+                  Borrow funds
+                  <ArrowUpRight size={15} />
+                </Link>
 
                 <a
-                  href={`https://bscscan.com/address/${address}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1.5 text-[11px] font-medium text-cyan-300 hover:text-white"
+                  href="#eligibility"
+                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-xs font-medium text-slate-300 transition hover:bg-white/[0.05] hover:text-cyan-300"
                 >
-                  View on BscScan
-                  <ExternalLink size={12} />
+                  View eligibility
+                  <ChevronRight size={14} />
                 </a>
               </div>
-            </div>
-          </div>
 
-          {/* USDT card */}
-          <div className="rounded-[22px] border border-white/[0.06] bg-[#111315] p-6 sm:p-7">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-slate-400">USDT balance</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-                  {usdtLoading
-                    ? "Loading..."
-                    : usdtError || !isCorrectNetwork
-                      ? "Unavailable"
-                      : formatToken(usdtAmount, 18)}
-                </h3>
-              </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#26a17b]/10 text-[#26a17b]">
-                <Coins size={20} />
-              </div>
-            </div>
-
-            <div className="mt-7 border-t border-white/[0.06] pt-5">
-              <p className="text-[11px] text-slate-400">
-                BNB Smart Chain USDT (BEP-20)
+              <p className="mt-4 text-[10px] leading-5 text-slate-500">
+                Borrowing is not yet enabled. Your displayed limit is an
+                illustrative estimate, not a lending commitment.
               </p>
-              <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
-                <ShieldCheck size={14} className="text-cyan-400" />
-                Read-only balance
-              </div>
             </div>
           </div>
-        </div>
+
+          {/* Balance statistics */}
+          <div className="flex flex-col justify-between gap-7 rounded-2xl border border-white/[0.07] bg-[#101216] p-5 sm:p-7">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Eligible balance
+              </p>
+
+              <p className="mt-2 text-3xl font-bold tracking-tight text-cyan-300">
+                {usdtLoading ? "..." : formatCurrency(balance)}
+              </p>
+
+              <p className="mt-2 text-[10px] text-slate-500">
+                USDT balance on BNB Smart Chain
+              </p>
+            </div>
+
+            <div className="h-px bg-white/[0.06]" />
+
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Minimum qualifying balance
+              </p>
+
+              <p className="mt-2 text-3xl font-bold tracking-tight text-white">
+                {formatCurrency(MINIMUM_BALANCE)}
+              </p>
+
+              <p className="mt-2 text-[10px] text-slate-500">
+                Required USDT balance for eligibility
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* Account overview */}
         <div className="mt-8">
@@ -707,8 +318,8 @@ export default function DashboardPage() {
               </p>
               <p className="mt-2 text-lg font-semibold">Not yet available</p>
               <p className="mt-2 max-w-lg text-xs leading-5 text-slate-400">
-                Your USDT wallet balance is visible. A borrowing limit will
-                only be displayed once Vaultiq&apos;s eligibility criteria and
+                Your USDT wallet balance is visible. A borrowing limit will only
+                be displayed once Vaultiq&apos;s eligibility criteria and
                 lending terms have been configured.
               </p>
             </div>
@@ -751,9 +362,7 @@ export default function DashboardPage() {
 
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">Network</span>
-                <span className="text-xs text-slate-300">
-                  BNB Smart Chain
-                </span>
+                <span className="text-xs text-slate-300">BNB Smart Chain</span>
               </div>
             </div>
 
