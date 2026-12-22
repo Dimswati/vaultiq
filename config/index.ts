@@ -1,6 +1,6 @@
 import { cookieStorage, createStorage } from 'wagmi';
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
-import { mainnet } from '@reown/appkit/networks';
+import { bsc } from '@reown/appkit/networks';
 import type { AppKitNetwork } from '@reown/appkit/networks';
 
 const envProjectId = process.env.NEXT_PUBLIC_PROJECT_ID;
@@ -13,11 +13,13 @@ if (!envProjectId?.trim()) {
 
 export const projectId = envProjectId;
 
-export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet];
+// Non-empty mutable network tuple
+export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [bsc];
 
+// Pass a mutable array to Reown
 export const wagmiAdapter = new WagmiAdapter({
   projectId,
-  networks,
+  networks: networks,
   ssr: true,
   storage: createStorage({
     storage: cookieStorage,
@@ -36,10 +38,9 @@ export const vaultiqWalletIds = [
 
 export type VaultiqWalletId = (typeof vaultiqWalletIds)[number];
 
-
 // import { cookieStorage, createStorage } from 'wagmi';
 // import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
-// import { bsc } from '@reown/appkit/networks';
+// import { mainnet } from '@reown/appkit/networks';
 // import type { AppKitNetwork } from '@reown/appkit/networks';
 
 // const envProjectId = process.env.NEXT_PUBLIC_PROJECT_ID;
@@ -52,13 +53,11 @@ export type VaultiqWalletId = (typeof vaultiqWalletIds)[number];
 
 // export const projectId = envProjectId;
 
-// // Non-empty mutable network tuple
-// export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [bsc];
+// export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet];
 
-// // Pass a mutable array to Reown
 // export const wagmiAdapter = new WagmiAdapter({
 //   projectId,
-//   networks: networks,
+//   networks,
 //   ssr: true,
 //   storage: createStorage({
 //     storage: cookieStorage,

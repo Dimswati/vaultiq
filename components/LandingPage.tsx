@@ -17,6 +17,10 @@ import {
   Wallet,
   X,
   EyeOff,
+  Scale,
+  DollarSign,
+  HandCoins,
+  CircleExclamationPoint,
 } from "lucide-react";
 
 type LoanType = "individual" | "business";
@@ -32,22 +36,22 @@ const faqs = [
   {
     question: "How does borrowing work?",
     answer:
-      "Connect your wallet through the dashboard to view your supported Ethereum Mainnet ETH and USDT balances. You can then review indicative lending information and submit an enquiry. Any financing is subject to eligibility checks, verification and formal approval.",
+      "Connect your wallet through the dashboard to view your USDT balance on BNB Smart Chain (BEP-20). You can then review indicative lending information and submit an enquiry. Any financing is subject to eligibility checks, verification and formal approval.",
   },
   {
     question: "Is there a minimum balance?",
     answer:
-      "The proposed individual facility has a minimum eligible wallet balance of $500 in a single supported asset. The proposed business facility has a $10,000 minimum. These are indicative requirements and may change following review.",
+      "The proposed individual facility has a minimum eligible USDT balance of $500. The proposed business facility has a $10,000 minimum. These are indicative requirements and may change following review.",
   },
   {
     question: "How is my borrowing limit calculated?",
     answer:
-      "The illustrative borrowing limit is calculated using the eligible asset balance and the proposed facility ratio. Actual borrowing capacity depends on the lending provider's assessment and applicable terms.",
+      "The illustrative borrowing limit is calculated using your eligible USDT balance and the proposed facility ratio. Actual borrowing capacity depends on the lending provider's assessment and applicable terms.",
   },
   {
     question: "Do I need collateral?",
     answer:
-      "The proposed facilities are designed around digital asset-backed lending. The precise collateral requirements, custody arrangements and any security arrangements must be confirmed in formal lending documentation before proceeding.",
+      "The proposed facilities are designed around USDT-backed lending on BNB Smart Chain. The precise collateral requirements, custody arrangements and any security arrangements must be confirmed in formal lending documentation before proceeding.",
   },
   {
     question: "Are there any fees?",
@@ -57,7 +61,7 @@ const faqs = [
   {
     question: "Is my wallet safe?",
     answer:
-      "The Vaultiq dashboard is designed for read-only wallet balance viewing. Connecting a wallet should not require you to disclose your recovery phrase or private keys. Always verify wallet connection requests and never share your recovery phrase.",
+      "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet should not require you to disclose your recovery phrase or private keys. Always verify wallet connection requests and never share your recovery phrase.",
   },
 ];
 
@@ -198,7 +202,7 @@ export default function LandingPage() {
         <div>
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.055] px-3 py-1.5 text-[10px] font-semibold text-cyan-300">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            Supporting Ethereum USDT (ERC-20) and ETH
+            Supporting USDT on BNB Smart Chain (BEP-20) Only
           </div>
 
           <h1 className="max-w-[600px] text-[clamp(42px,5.4vw,68px)] font-bold leading-[1.04] tracking-[-3px]">
@@ -208,26 +212,48 @@ export default function LandingPage() {
 
           <p className="mt-5 max-w-[520px] text-sm leading-7 text-slate-400 sm:text-[15px]">
             Explore individual and business financing possibilities backed by
-            digital assets. Connect your wallet to view your balances and review
-            indicative borrowing information.
+            USDT on BNB Smart Chain. Connect your wallet to view your USDT
+            balance and review indicative borrowing information.
           </p>
 
           <div className="mt-6 space-y-3">
-            {[
-              "Connect a wallet — read-only balance access.",
-              "Two lending paths — individual and business facilities.",
-              "Your indicative borrowing limit is calculated from eligible assets.",
-              "No upfront payment to connect or view your wallet balances.",
-              "Review proposed terms before submitting an enquiry.",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300"
-              >
-                <Check size={13} className="mt-0.5 shrink-0 text-cyan-400" />
-                {item}
-              </div>
-            ))}
+            <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
+              <Wallet size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+              <p>
+                Connect a wallet —{" "}
+                <strong className="text-slate-50">read-only</strong>, nothing is
+                ever signed or moved
+              </p>
+            </div>
+            <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
+              <Scale size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+              <p>
+                <strong className="text-slate-50">Two lending paths</strong> —
+                Individual up to 5× balance, Business up to 10×
+              </p>
+            </div>
+            <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
+              <DollarSign size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+              <p>
+                <strong className="text-slate-50">Your borrowing limit</strong>{" "}
+                is returned by the lending service
+              </p>
+            </div>
+            <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
+              <Check size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+              <p>
+                <strong className="text-slate-50">No upfront fees</strong> —
+                rates, repayment structure and applicable terms are shown before
+                confirmation
+              </p>
+            </div>
+            <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
+              <HandCoins size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+              <p>
+                <strong className="text-slate-50">Three tranche release</strong>{" "}
+                — each approved tranche is released to the same connected wallet
+              </p>
+            </div>
           </div>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -252,7 +278,7 @@ export default function LandingPage() {
             </p>
             <p className="flex items-start gap-2">
               <ShieldCheck size={11} className="mt-0.5 shrink-0" />
-              Only Ethereum Mainnet ETH and USDT are supported by the proposed
+              Only USDT on BNB Smart Chain (BEP-20) is supported by the proposed
               wallet dashboard.
             </p>
           </div>
@@ -315,34 +341,34 @@ export default function LandingPage() {
 
           <div className="relative rounded-xl border border-white/[0.09] bg-gradient-to-br from-[#17191c] to-[#101113] p-5 shadow-[0_25px_90px_rgba(0,0,0,0.45)] sm:p-8">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[1.5px] text-slate-400 sm:text-sm">
+              <p className="text-[9px] font-semibold uppercase tracking-[1.5px] text-slate-400 sm:text-xs">
                 Example borrowing capacity
               </p>
-              <span className="shrink-0 text-xs text-slate-400 sm:text-sm">
+              <span className="shrink-0 text-[10px] text-slate-400 sm:text-sm">
                 Illustrative
               </span>
             </div>
 
             <div className="mt-8 flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-300 sm:text-base">
+              <span className="text-xs text-slate-300 sm:text-sm">
                 Eligible wallet balance
               </span>
               <strong className="text-base sm:text-lg">$5,240</strong>
             </div>
 
-            <p className="mt-2 border-l border-white/10 pl-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Minimum $500 in a single eligible asset
+            <p className="mt-2 border-l border-white/10 pl-3 text-[10px] leading-relaxed text-slate-400 sm:text-xs">
+              Minimum $500 in eligible BEP-20 USDT
             </p>
 
             <div className="mt-5 flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-300 sm:text-base">
+              <span className="text-xs text-slate-300 sm:text-sm">
                 Qualifying balance
               </span>
               <strong className="text-base sm:text-lg">$5,200</strong>
             </div>
 
-            <p className="mt-2 border-l border-white/10 pl-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Example lending policy
+            <p className="mt-2 border-l border-white/10 pl-3 text-[10px] leading-relaxed text-slate-400 sm:text-xs">
+              5× lending policy
             </p>
 
             <div className="mt-5 rounded-xl border border-cyan-400/20 bg-[#0b1115] p-4 shadow-[inset_3px_0_0_#22d3ee] sm:p-5">
@@ -351,7 +377,7 @@ export default function LandingPage() {
                   Available to borrow
                 </span>
                 <span className="shrink-0 rounded-full border border-cyan-400/20 bg-cyan-400/[0.08] px-2.5 py-1 text-[10px] font-bold text-cyan-300 sm:text-xs">
-                  5× illustrative
+                  5× · No collateral
                 </span>
               </div>
 
@@ -360,10 +386,10 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Example only. Your actual wallet balances and any lending
+            {/* <p className="mt-4 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Example only. Your actual USDT wallet balance and any lending
               eligibility must be assessed separately.
-            </p>
+            </p> */}
           </div>
         </div>
       </section>
@@ -380,7 +406,7 @@ export default function LandingPage() {
           <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             Two lending paths. One transparent flow.
           </h2>
-          <p className="mt-3 max-w-xl text-xs leading-6 text-slate-400">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
             Start with the option that matches your financing needs. Any
             facility remains subject to eligibility and lender review.
           </p>
@@ -433,9 +459,9 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <p className="mt-4 text-[9px] leading-5 text-slate-500">
-                Minimum balance is measured in one eligible asset, not combined.
-                Final terms require confirmation.
+              <p className="mt-4 text-[12px] leading-5 text-slate-500">
+                Minimum balance is measured in eligible BEP-20 USDT. Final terms
+                require confirmation.
               </p>
             </div>
 
@@ -462,7 +488,7 @@ export default function LandingPage() {
                 {[
                   ["Minimum balance", "$10,000"],
                   ["Minimum loan", "$100,000"],
-                  ["Interest rate", "Subject to quote"],
+                  ["Interest rate", "12% · 10% · 8% / mo."],
                   ["Duration", "30–90 days"],
                 ].map(([label, value]) => (
                   <div
@@ -485,9 +511,9 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <p className="mt-4 text-[9px] leading-5 text-slate-500">
-                Business pricing and any applicable repayment provisions must be
-                confirmed before an agreement is offered.
+              <p className="mt-4 text-[12px] leading-5 text-slate-500">
+                No upfront application or processing fee · Business default
+                provisions are shown before confirmation.
               </p>
             </div>
           </div>
@@ -515,7 +541,7 @@ export default function LandingPage() {
           <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             What the rates actually mean.
           </h2>
-          <p className="mt-3 max-w-xl text-xs leading-6 text-slate-400">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
             Understand the proposed interest structure, compounding and
             repayment schedules before considering a facility.
           </p>
@@ -573,8 +599,8 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $500 qualifying balance in one eligible asset. Proposed
-                    minimum individual loan: $2,500.
+                    $500 qualifying balance in BEP-20 USDT. Proposed minimum
+                    individual loan: $2,500.
                   </p>
                 </div>
               </div>
@@ -584,9 +610,7 @@ export default function LandingPage() {
               <span className="rounded-full bg-blue-400/[0.09] px-3 py-1 text-[9px] font-bold text-blue-300">
                 BUSINESS
               </span>
-              <h3 className="mt-4 text-xl font-bold">
-                Rate determined by review
-              </h3>
+              <h3 className="mt-4 text-xl font-bold">8% – 12% per month</h3>
               <p className="mt-1 text-xs text-slate-500">
                 Business pricing is subject to individual assessment.
               </p>
@@ -594,12 +618,14 @@ export default function LandingPage() {
               <div className="mt-6 space-y-5">
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
-                    How pricing works
+                    What the tiers mean
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    Business interest rates depend on the facility size,
-                    borrower assessment, repayment capacity and final commercial
-                    terms.
+                    12% / month if the facility is under $100,000 <br />
+                    10% / month from $100,000 to $249,999 <br /> 8% / month from
+                    $250,000 and above
+                    <br />
+                    Larger facilities receive a lower monthly rate.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -607,8 +633,10 @@ export default function LandingPage() {
                     Compounding and interest
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    The applicable interest calculation and payment frequency
-                    must be disclosed in the lender&apos;s formal offer.
+                    Interest compounds bi-weekly (twice per month). The rate
+                    above is the monthly rate; compounding means the total cost
+                    over the full term is slightly higher than the headline
+                    percentage.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -616,7 +644,7 @@ export default function LandingPage() {
                     Available terms
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    Proposed terms of 30, 60 or 90 days.
+                    30, 60 or 90 days.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -624,8 +652,10 @@ export default function LandingPage() {
                     How you repay
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    The proposed structure uses weekly interest-only payments
-                    during the term, with principal due at maturity.
+                    You make weekly interest-only payments during the term. The
+                    full principal is due at the end of the term you selected.
+                    This keeps regular payments smaller while the principal is
+                    settled at maturity.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -633,8 +663,8 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $10,000 qualifying balance and a proposed minimum business
-                    facility of $100,000.
+                    $10,000 qualifying BEP-20 USDT balance and a proposed
+                    minimum business facility of $100,000.
                   </p>
                 </div>
               </div>
@@ -650,15 +680,16 @@ export default function LandingPage() {
               Individual loan — $10,000 for 30 days
             </h3>
             <p className="mt-2 text-xs leading-6 text-slate-400">
-              Illustrative example using an 18% monthly rate. Actual interest
-              depends on the agreed compounding method and final loan terms.
+              Illustrative figures using the actual 18% monthly rate with weekly
+              compounding. Your live numbers appear on the review screen after
+              you connect a wallet.s
             </p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 ["Amount borrowed", "$10,000"],
-                ["Illustrative interest", "To be calculated"],
-                ["Total to repay", "Subject to final terms"],
+                ["Illustrative interest", "≈ $1,925"],
+                ["Total to repay", "≈ $11,925"],
               ].map(([label, value]) => (
                 <div
                   key={label}
@@ -674,29 +705,32 @@ export default function LandingPage() {
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-white/[0.05] bg-black/20 p-4">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-cyan-300">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-cyan-300">
                   Day 7
                 </p>
                 <p className="mt-2 text-xs leading-6 text-slate-300">
-                  Proposed payment of 30% of the total amount due.
+                  Pay 30% of the total due — about $3,578.
                 </p>
               </div>
               <div className="rounded-xl border border-white/[0.05] bg-black/20 p-4">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-cyan-300">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-cyan-300">
                   Day 30
                 </p>
                 <p className="mt-2 text-xs leading-6 text-slate-300">
-                  Pay the remaining balance under the final repayment schedule.
+                  Pay the remaining balance — about $8,347 (the rest of the principal plus remaining interest).
                 </p>
               </div>
             </div>
+
+            <p className="mt-3 text-[12px] leading-6 text-slate-400">
+              On a 14-day term the same $10,000 would cost roughly $856 in interest (total ≈ $10,856), because less time means less compounding. Business facilities use the same style of calculation with their own tiered rate and bi-weekly compounding; the exact interest and weekly interest-only amounts are shown before you confirm.
+            </p>
           </div>
 
           <div className="mt-5 rounded-xl border border-cyan-400/10 bg-cyan-400/[0.035] px-4 py-3">
             <p className="text-[10px] leading-5 text-slate-400">
-              <Check size={12} className="mr-2 inline text-cyan-300" />
-              Final figures must be calculated and disclosed before
-              confirmation. Nothing on this page is a binding quote.
+              <CircleExclamationPoint size={12} className="mr-2 inline text-cyan-300" />
+              <span className="text-cyan-300">Final numbers before confirmation</span>. The review screen calculates your exact interest, total due, and payment dates from the live rate and the term you select. Nothing is charged until you approve the request. No upfront fees.
             </p>
           </div>
         </div>
@@ -712,9 +746,8 @@ export default function LandingPage() {
           <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             One clear path from wallet to credit.
           </h2>
-          <p className="mt-3 max-w-xl text-xs leading-6 text-slate-400">
-            Review your wallet information, explore the proposed facility and
-            understand the terms before making a financing decision.
+          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
+            Wallet data is read from the connected account. Your selected facility determines the minimum balance, borrowing multiple and repayment model; nothing is signed during connection.
           </p>
 
           <div className="mt-8 border-t border-white/[0.07]">
@@ -723,7 +756,7 @@ export default function LandingPage() {
                 number: "1",
                 title: "Connect your wallet",
                 description:
-                  "Connect through the dashboard using a supported wallet. The dashboard is designed to read public wallet balances only.",
+                  "Connect through the dashboard using a supported wallet on BNB Smart Chain. The dashboard is designed to read your public BEP-20 USDT balance only.",
               },
               {
                 number: "2",
@@ -735,7 +768,7 @@ export default function LandingPage() {
                 number: "3",
                 title: "See your indicative capacity",
                 description:
-                  "Your supported ETH and USDT balances can be displayed with indicative USD values and proposed borrowing calculations.",
+                  "Your supported BEP-20 USDT balance can be displayed with an indicative USD value and proposed borrowing calculations.",
               },
               {
                 number: "4",
@@ -841,7 +874,7 @@ export default function LandingPage() {
                     htmlFor="capacity"
                     className="text-xs font-semibold text-slate-300"
                   >
-                    Illustrative wallet balance
+                    Illustrative USDT balance
                   </label>
                   <strong className="text-sm">{formatUSD(collateral)}</strong>
                 </div>
@@ -863,10 +896,15 @@ export default function LandingPage() {
                 </div>
               </div>
 
+              <div className="mt-6 rounded-xl border border-cyan-400/40 bg-cyan-400/[0.08] p-4">
+                <p className="text-[12px] leading-6 text-slate-400">
+                  <span className="text-cyan-300">Approved funds are released immediately.</span> The figures above are illustrative; your live limit appears after wallet connection.
+                </p>
+              </div>
               <div className="mt-6 rounded-xl border border-white/[0.06] bg-black/20 p-4">
-                <p className="text-[10px] leading-6 text-slate-400">
+                <p className="text-[12px] leading-6 text-slate-400">
                   <Lock size={11} className="mr-2 inline text-cyan-300" />
-                  Example: {formatUSD(collateral)} qualifying balance ×{" "}
+                  Example: {formatUSD(collateral)} qualifying USDT balance ×{" "}
                   {multiplier} = {formatUSD(estimatedLoan)} illustrative
                   capacity. Actual eligibility is determined by the lender.
                 </p>
@@ -910,8 +948,8 @@ export default function LandingPage() {
             We never ask for your keys.
           </h2>
           <p className="mt-3 max-w-xl text-xs leading-6 text-slate-400">
-            Wallet connection is intended for read-only balance information.
-            Here is what that means.
+            Wallet connection is intended for read-only USDT balance information
+            on BNB Smart Chain. Here is what that means.
           </p>
 
           <div className="mt-8 grid gap-7 border-t border-white/[0.07] pt-7 md:grid-cols-3">
@@ -932,7 +970,7 @@ export default function LandingPage() {
                 icon: ShieldCheck,
                 title: "Read-only dashboard",
                 description:
-                  "The dashboard is designed to display public wallet information, not to sign or execute transactions.",
+                  "The dashboard is designed to display your public BEP-20 USDT wallet balance, not to sign or execute transactions.",
               },
             ].map((item) => (
               <div key={item.title}>
@@ -1000,7 +1038,7 @@ export default function LandingPage() {
               See what your wallet could qualify for.
             </h2>
             <p className="mt-4 text-xs leading-6 text-slate-400">
-              Connect your wallet to view supported asset balances and
+              Connect your wallet to view your supported BEP-20 USDT balance and
               indicative lending information. Connecting does not commit you to
               a loan.
             </p>
@@ -1067,8 +1105,8 @@ export default function LandingPage() {
                 </span>
               </Link>
               <p className="mt-4 text-xs leading-6 text-slate-500">
-                Unlock liquidity. Unlock potential. Explore digital asset-backed
-                lending possibilities with Vaultiq.
+                Unlock liquidity. Unlock potential. Explore USDT-backed lending
+                possibilities on BNB Smart Chain with Vaultiq.
               </p>
             </div>
 
