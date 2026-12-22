@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -21,6 +20,8 @@ import {
 } from "lucide-react";
 
 import type { ReactNode } from "react";
+
+const BSC_CHAIN_ID = 56;
 
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -52,7 +53,7 @@ export default function DashboardLayout({
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isCorrectNetwork = chainId === 1;
+  const isCorrectNetwork = chainId === BSC_CHAIN_ID;
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -191,8 +192,8 @@ export default function DashboardLayout({
         </div>
 
         <p className="text-[11px] leading-5 text-slate-400">
-          Vaultiq uses read-only wallet access to display your public account
-          balances.
+          Vaultiq uses read-only wallet access to display your public BEP-20
+          USDT balance on BNB Smart Chain.
         </p>
 
         <div className="mt-3 flex items-center gap-2 text-[10px] text-cyan-300">
@@ -278,7 +279,7 @@ export default function DashboardLayout({
                   }`}
                 />
                 <span className="text-[10px] font-medium text-slate-300">
-                  {isCorrectNetwork ? "Ethereum Mainnet" : "Wrong network"}
+                  {isCorrectNetwork ? "BNB Smart Chain" : "Wrong network"}
                 </span>
               </div>
 
@@ -298,7 +299,11 @@ export default function DashboardLayout({
                 onClick={() => disconnect()}
                 className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-[11px] text-slate-300 transition hover:border-cyan-400/40"
               >
-                <span className="h-2 w-2 rounded-full bg-cyan-400" />
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isCorrectNetwork ? "bg-cyan-400" : "bg-amber-400"
+                  }`}
+                />
                 <span className="hidden sm:inline">
                   {shortenAddress(address)}
                 </span>

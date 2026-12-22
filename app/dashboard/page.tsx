@@ -413,10 +413,10 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAccount, useBalance, useReadContract } from "wagmi";
+import { useAccount, useReadContract } from "wagmi";
 import { formatUnits } from "viem";
 import {
   ShieldCheck,
@@ -428,7 +428,8 @@ import {
   History,
 } from "lucide-react";
 
-const USDT_ADDRESS = "0xdAC17F958D2ee523a2206206994597C13D831ec7" as const;
+const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955" as const;
+const BSC_CHAIN_ID = 56;
 
 const USDT_ABI = [
   {
@@ -455,21 +456,11 @@ function shortenAddress(address?: string) {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [selectedBalance, setSelectedBalance] = useState<"ETH" | "USDT">("ETH");
   const { address, isConnected, chainId } = useAccount();
 
-  // Read ETH balance from Ethereum Mainnet
-  const {
-    data: ethBalance,
-    isLoading: ethLoading,
-    isError: ethError,
-  } = useBalance({
-    address,
-    chainId: 1,
-    query: { enabled: Boolean(address) },
-  });
+  const isCorrectNetwork = chainId === BSC_CHAIN_ID;
 
-  // Read ERC-20 USDT balance from Ethereum Mainnet
+  // Read BEP-20 USDT balance from BNB Smart Chain.
   const {
     data: usdtBalance,
     isLoading: usdtLoading,
@@ -479,8 +470,11 @@ export default function DashboardPage() {
     abi: USDT_ABI,
     functionName: "balanceOf",
     args: address ? [address] : undefined,
-    chainId: 1,
-    query: { enabled: Boolean(address) && chainId === 1 },
+    chainId: BSC_CHAIN_ID,
+    query: {
+      enabled: Boolean(address) && isCorrectNetwork,
+      refetchInterval: 15_000,
+    },
   });
 
   useEffect(() => {
@@ -489,22 +483,7 @@ export default function DashboardPage() {
     }
   }, [isConnected, router]);
 
-  const isCorrectNetwork = chainId === 1;
-  const ethAmount = ethBalance?.value;
   const usdtAmount = usdtBalance as bigint | undefined;
-
-  const hasEthBalance = ethAmount !== undefined && ethAmount > BigInt(0);
-  const hasUsdtBalance = usdtAmount !== undefined && usdtAmount > BigInt(0);
-  const hasEligibleBalance = hasEthBalance || hasUsdtBalance;
-
-  // Automatically select an asset that has a balance.
-  useEffect(() => {
-    if (!hasEthBalance && hasUsdtBalance) {
-      setSelectedBalance("USDT");
-    } else if (hasEthBalance && selectedBalance === "USDT" && !hasUsdtBalance) {
-      setSelectedBalance("ETH");
-    }
-  }, [hasEthBalance, hasUsdtBalance, selectedBalance]);
 
   if (!isConnected) {
     return (
@@ -547,258 +526,16 @@ export default function DashboardPage() {
           <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-amber-300">
-                Ethereum Mainnet required
+                BNB Smart Chain required
               </p>
               <p className="mt-1 text-xs text-slate-400">
-                Switch your wallet to Ethereum Mainnet to display your ETH and
-                USDT balances.
+                Switch your wallet to BNB Smart Chain to display your BEP-20
+                USDT balance.
               </p>
             </div>
             <span className="text-xs text-amber-300">
               Connected chain: {chainId ?? "Unknown"}
             </span>
-          </div>
-        )}
-
-        {/* Balance selection */}
-        {isCorrectNetwork && (
-          <div className="mb-8">
-            {ethLoading || usdtLoading ? (
-              <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-[#111315] p-6">
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
-                <p className="text-sm text-slate-400">
-                  Checking your available wallet balances...
-                </p>
-              </div>
-            ) : ethError || usdtError ? (
-              <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-6">
-                <p className="text-sm font-semibold text-amber-300">
-                  Unable to check wallet balances
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-400">
-                  We couldn&apos;t retrieve your ETH or USDT balance. Please
-                  try again later.
-                </p>
-              </div>
-            ) : !hasEligibleBalance ? (
-              <div className="overflow-hidden rounded-[24px] border border-white/[0.07] bg-gradient-to-br from-[#17191c] via-[#121719] to-[#101113] p-6 sm:p-9">
-                <div className="flex flex-col items-center py-5 text-center">
-                  <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/[0.07]">
-                    <Wallet size={27} className="text-amber-300" />
-                  </div>
-
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[1.7px] text-amber-300">
-                    Loan eligibility
-                  </p>
-
-                  <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                    No eligible balance found
-                  </h2>
-
-                  <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
-                    We couldn&apos;t find an ETH or USDT balance in your
-                    connected Ethereum wallet to assess your loan eligibility.
-                  </p>
-
-                  <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.025] px-5 py-3">
-                    <p className="text-xs text-slate-400">
-                      Add ETH or USDT to your wallet to become eligible for a
-                      loan assessment.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="mb-5">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[1.7px] text-cyan-400">
-                    1. First choose the balance you want to use for this loan
-                  </p>
-
-                  <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                    Choose the balance used for this loan
-                  </h2>
-
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-                    ETH and USDT are valued separately. Select the balance you
-                    want your borrowing limit to be based on.
-                  </p>
-                </div>
-
-                <div
-                  className={`grid gap-4 ${
-                    hasEthBalance && hasUsdtBalance
-                      ? "md:grid-cols-2"
-                      : "md:grid-cols-1"
-                  }`}
-                >
-                  {/* ETH selection */}
-                  {hasEthBalance && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedBalance("ETH")}
-                      aria-pressed={selectedBalance === "ETH"}
-                      className={`relative rounded-2xl border p-5 text-left transition ${
-                        selectedBalance === "ETH"
-                          ? "border-cyan-400/40 bg-cyan-400/[0.06]"
-                          : "border-white/[0.07] bg-[#111315] hover:border-white/[0.15]"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png"
-                            alt="Ethereum"
-                            className="h-10 w-10 rounded-full"
-                          />
-
-                          <div>
-                            <p className="text-sm font-semibold text-white">
-                              Ethereum
-                            </p>
-                            <p className="mt-1 text-xs text-slate-400">
-                              Ethereum Mainnet
-                            </p>
-                          </div>
-                        </div>
-
-                        <div
-                          className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-                            selectedBalance === "ETH"
-                              ? "border-cyan-400 bg-cyan-400"
-                              : "border-slate-600"
-                          }`}
-                        >
-                          {selectedBalance === "ETH" && (
-                            <span className="h-2 w-2 rounded-full bg-[#07100d]" />
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mt-7">
-                        <div className="flex items-center gap-2">
-                          {selectedBalance === "ETH" && (
-                            <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-cyan-300">
-                              Using for loan eligibility
-                            </span>
-                          )}
-                          <span className="text-xs font-medium text-slate-400">
-                            ETH
-                          </span>
-                        </div>
-
-                        <p className="mt-3 text-2xl font-semibold tracking-tight text-white">
-                          {formatToken(ethAmount, 18)}{" "}
-                          <span className="text-sm font-medium text-slate-400">
-                            ETH
-                          </span>
-                        </p>
-
-                        <p className="mt-1 text-xs text-slate-400">
-                          ETH market value requires a live price feed.
-                        </p>
-                      </div>
-
-                      <div className="mt-5 border-t border-white/[0.07] pt-4">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
-                          Available to borrow
-                        </p>
-                        <p className="mt-2 text-lg font-semibold text-white">
-                          $0.00
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Below $500 minimum
-                        </p>
-                      </div>
-                    </button>
-                  )}
-
-                  {/* USDT selection */}
-                  {hasUsdtBalance && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedBalance("USDT")}
-                      aria-pressed={selectedBalance === "USDT"}
-                      className={`relative rounded-2xl border p-5 text-left transition ${
-                        selectedBalance === "USDT"
-                          ? "border-cyan-400/40 bg-cyan-400/[0.06]"
-                          : "border-white/[0.07] bg-[#111315] hover:border-white/[0.15]"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#26a17b]/10 text-[#26a17b]">
-                            <Coins size={22} />
-                          </div>
-
-                          <div>
-                            <p className="text-sm font-semibold text-white">
-                              Tether
-                            </p>
-                            <p className="mt-1 text-xs text-slate-400">
-                              Ethereum Mainnet
-                            </p>
-                          </div>
-                        </div>
-
-                        <div
-                          className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-                            selectedBalance === "USDT"
-                              ? "border-cyan-400 bg-cyan-400"
-                              : "border-slate-600"
-                          }`}
-                        >
-                          {selectedBalance === "USDT" && (
-                            <span className="h-2 w-2 rounded-full bg-[#07100d]" />
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mt-7">
-                        <div className="flex items-center gap-2">
-                          {selectedBalance === "USDT" && (
-                            <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-cyan-300">
-                              Using for loan eligibility
-                            </span>
-                          )}
-                          <span className="text-xs font-medium text-slate-400">
-                            USDT
-                          </span>
-                        </div>
-
-                        <p className="mt-3 text-2xl font-semibold tracking-tight text-white">
-                          {formatToken(usdtAmount, 6)}{" "}
-                          <span className="text-sm font-medium text-slate-400">
-                            USDT
-                          </span>
-                        </p>
-
-                        <p className="mt-1 text-xs text-slate-400">
-                          1 USDT ≈ $1.00
-                        </p>
-                      </div>
-
-                      <div className="mt-5 border-t border-white/[0.07] pt-4">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
-                          Available to borrow
-                        </p>
-                        <p className="mt-2 text-lg font-semibold text-white">
-                          $0.00
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Below $500 minimum
-                        </p>
-                      </div>
-                    </button>
-                  )}
-                </div>
-
-                <p className="mt-4 text-xs leading-5 text-slate-500">
-                  This choice only determines eligibility for the next loan
-                  request. Your actual wallet balances remain unchanged.
-                </p>
-              </>
-            )}
           </div>
         )}
 
@@ -823,34 +560,38 @@ export default function DashboardPage() {
               </div>
 
               <div className="mb-7 mt-10">
-                <p className="text-xs text-slate-400">ETH wallet balance</p>
+                <p className="text-xs text-slate-400">USDT wallet balance</p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-2">
                   <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                    {ethLoading
+                    {usdtLoading
                       ? "Loading..."
-                      : ethError
+                      : usdtError || !isCorrectNetwork
                         ? "Unavailable"
-                        : formatToken(ethAmount, 18)}
+                        : formatToken(usdtAmount, 18)}
                   </h3>
                   <span className="text-sm font-semibold text-cyan-300">
-                    ETH
+                    USDT
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
                 <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                  Ethereum Mainnet
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isCorrectNetwork ? "bg-cyan-400" : "bg-amber-400"
+                    }`}
+                  />
+                  BNB Smart Chain
                 </div>
 
                 <a
-                  href={`https://etherscan.io/address/${address}`}
+                  href={`https://bscscan.com/address/${address}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-1.5 text-[11px] font-medium text-cyan-300 hover:text-white"
                 >
-                  View on Etherscan
+                  View on BscScan
                   <ExternalLink size={12} />
                 </a>
               </div>
@@ -865,9 +606,9 @@ export default function DashboardPage() {
                 <h3 className="mt-2 text-2xl font-semibold tracking-tight">
                   {usdtLoading
                     ? "Loading..."
-                    : usdtError
+                    : usdtError || !isCorrectNetwork
                       ? "Unavailable"
-                      : formatToken(usdtAmount, 6)}
+                      : formatToken(usdtAmount, 18)}
                 </h3>
               </div>
 
@@ -878,7 +619,7 @@ export default function DashboardPage() {
 
             <div className="mt-7 border-t border-white/[0.06] pt-5">
               <p className="text-[11px] text-slate-400">
-                Ethereum USDT (ERC-20)
+                BNB Smart Chain USDT (BEP-20)
               </p>
               <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
                 <ShieldCheck size={14} className="text-cyan-400" />
@@ -902,35 +643,29 @@ export default function DashboardPage() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-2xl border border-white/[0.06] bg-[#111315] p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-slate-400">ETH holdings</p>
+                <p className="text-xs text-slate-400">USDT holdings</p>
                 <TrendingUp size={17} className="text-cyan-400" />
               </div>
               <p className="mt-5 text-xl font-semibold">
-                {ethLoading
+                {usdtLoading
                   ? "Loading..."
-                  : ethError
+                  : usdtError || !isCorrectNetwork
                     ? "Unavailable"
-                    : `${formatToken(ethAmount, 18)} ETH`}
+                    : `${formatToken(usdtAmount, 18)} USDT`}
               </p>
               <p className="mt-2 text-[11px] text-slate-500">
-                Live Ethereum wallet balance
+                Live BEP-20 token balance
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/[0.06] bg-[#111315] p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-slate-400">USDT holdings</p>
+                <p className="text-xs text-slate-400">Asset network</p>
                 <Coins size={17} className="text-[#26a17b]" />
               </div>
-              <p className="mt-5 text-xl font-semibold">
-                {usdtLoading
-                  ? "Loading..."
-                  : usdtError
-                    ? "Unavailable"
-                    : `${formatToken(usdtAmount, 6)} USDT`}
-              </p>
+              <p className="mt-5 text-xl font-semibold">BEP-20</p>
               <p className="mt-2 text-[11px] text-slate-500">
-                Live ERC-20 token balance
+                USDT on BNB Smart Chain
               </p>
             </div>
 
@@ -944,7 +679,7 @@ export default function DashboardPage() {
               </p>
               <p className="mt-2 text-[11px] text-slate-500">
                 {isCorrectNetwork
-                  ? "Ethereum Mainnet · Chain ID 1"
+                  ? "BNB Smart Chain · Chain ID 56"
                   : `Current chain ID: ${chainId ?? "Unknown"}`}
               </p>
             </div>
@@ -972,9 +707,9 @@ export default function DashboardPage() {
               </p>
               <p className="mt-2 text-lg font-semibold">Not yet available</p>
               <p className="mt-2 max-w-lg text-xs leading-5 text-slate-400">
-                Your wallet balances are visible. A borrowing limit will only
-                be displayed once Vaultiq&apos;s eligibility criteria and lending
-                terms have been configured.
+                Your USDT wallet balance is visible. A borrowing limit will
+                only be displayed once Vaultiq&apos;s eligibility criteria and
+                lending terms have been configured.
               </p>
             </div>
 
@@ -1016,7 +751,9 @@ export default function DashboardPage() {
 
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">Network</span>
-                <span className="text-xs text-slate-300">Ethereum Mainnet</span>
+                <span className="text-xs text-slate-300">
+                  BNB Smart Chain
+                </span>
               </div>
             </div>
 
@@ -1064,7 +801,7 @@ export default function DashboardPage() {
         {/* Footer */}
         <footer className="mt-10 flex flex-col justify-between gap-3 border-t border-white/[0.06] py-6 text-[10px] text-slate-500 sm:flex-row sm:items-center">
           <p>© 2026 Vaultiq. All rights reserved.</p>
-          <p>Ethereum Mainnet · USDT and ETH</p>
+          <p>BNB Smart Chain · USDT (BEP-20)</p>
         </footer>
       </div>
     </main>
