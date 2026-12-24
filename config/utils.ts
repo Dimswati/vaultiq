@@ -1,6 +1,6 @@
 import { formatUnits } from "viem";
 
-export const MINIMUM_BALANCE = 500;
+export const MINIMUM_BALANCE = 1;
 export const LOAN_MULTIPLIER = 5;
 
 export function formatCurrency(value: number) {
