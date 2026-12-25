@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAccount, useDisconnect } from "wagmi";
 import {
   LayoutDashboard,
@@ -48,17 +49,55 @@ export default function DashboardLayout({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const { address, chainId } = useAccount();
+  const router = useRouter();
+
+  const {
+    address,
+    chainId,
+    status,
+    isConnecting,
+    isReconnecting,
+  } = useAccount();
+
   const { disconnect } = useDisconnect();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isCorrectNetwork = chainId === BSC_CHAIN_ID;
+  const isAuthorized = status === "connected" && isCorrectNetwork;
 
+  const isCheckingWallet =
+    status === "connecting" ||
+    isConnecting ||
+    isReconnecting;
+
+  // Protect every dashboard route.
+  useEffect(() => {
+    if (isCheckingWallet || isLoggingOut) return;
+
+    if (status === "disconnected") {
+      router.replace("/connect");
+      return;
+    }
+
+    if (status === "connected" && !isCorrectNetwork) {
+      router.replace("/connect");
+    }
+  }, [
+    status,
+    isCorrectNetwork,
+    isCheckingWallet,
+    isLoggingOut,
+    router,
+  ]);
+
+  // Close mobile navigation when changing pages.
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Close mobile navigation with Escape.
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -76,6 +115,20 @@ export default function DashboardLayout({
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
+
+  // Disconnect wallet and redirect.
+  const handleLogout = () => {
+    setIsLoggingOut(true);
+
+    if (address) {
+      localStorage.removeItem(
+        `vaultiq-loan-session:${address.toLowerCase()}`
+      );
+    }
+
+    disconnect();
+    router.replace("/connect");
+  };
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === href;
@@ -204,6 +257,23 @@ export default function DashboardLayout({
     </>
   );
 
+  // Do not render protected content until the wallet is verified.
+  if (!isAuthorized || isLoggingOut) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#070809] text-white">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-cyan-400/20 border-t-cyan-400" />
+
+          <p className="text-sm text-slate-400">
+            {isLoggingOut
+              ? "Disconnecting wallet..."
+              : "Verifying wallet connection..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#070809] text-white">
       <div className="flex min-h-screen">
@@ -264,6 +334,7 @@ export default function DashboardLayout({
                 <p className="text-[11px] text-slate-400">
                   Workspace / {currentPage?.label ?? "Dashboard"}
                 </p>
+
                 <h1 className="mt-0.5 text-sm font-semibold">
                   {currentPage?.label ?? "Dashboard"}
                 </h1>
@@ -273,13 +344,10 @@ export default function DashboardLayout({
             <div className="flex items-center gap-3 sm:gap-5">
               {/* Network status */}
               <div className="hidden items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-2 sm:flex">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    isCorrectNetwork ? "bg-cyan-400" : "bg-amber-400"
-                  }`}
-                />
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+
                 <span className="text-[10px] font-medium text-slate-300">
-                  {isCorrectNetwork ? "BNB Smart Chain" : "Wrong network"}
+                  BNB Smart Chain
                 </span>
               </div>
 
@@ -293,20 +361,19 @@ export default function DashboardLayout({
                 <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-cyan-400" />
               </button>
 
-              {/* Wallet and disconnect */}
+              {/* Wallet and logout */}
               <button
                 type="button"
-                onClick={() => disconnect()}
+                onClick={handleLogout}
+                aria-label="Disconnect wallet and log out"
                 className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-[11px] text-slate-300 transition hover:border-cyan-400/40"
               >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    isCorrectNetwork ? "bg-cyan-400" : "bg-amber-400"
-                  }`}
-                />
+                <span className="h-2 w-2 rounded-full bg-cyan-400" />
+
                 <span className="hidden sm:inline">
                   {shortenAddress(address)}
                 </span>
+
                 <LogOut size={14} className="text-slate-400" />
               </button>
             </div>
