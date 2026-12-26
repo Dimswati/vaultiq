@@ -7,9 +7,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Clock3,
   Headphones,
-  Landmark,
   Lock,
   Menu,
   MessageCircle,
@@ -75,7 +73,7 @@ export default function LandingPage() {
   const isIndividual = loanType === "individual";
 
   const minimumCollateral = isIndividual ? 500 : 10000;
-  const multiplier = isIndividual ? 5 : 10;
+  const multiplier = isIndividual ? 1.5 : 3;
   const minimumDuration = isIndividual ? 14 : 30;
   const maximumDuration = isIndividual ? 30 : 90;
 
@@ -229,7 +227,7 @@ export default function LandingPage() {
               <Scale size={13} className="mt-0.5 shrink-0 text-cyan-400" />
               <p>
                 <strong className="text-slate-50">Two lending paths</strong> —
-                Individual up to 5× balance, Business up to 10×
+                Individual up to 1.5× balance, Business up to 3×
               </p>
             </div>
             <div className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300">
@@ -368,7 +366,7 @@ export default function LandingPage() {
             </div>
 
             <p className="mt-2 border-l border-white/10 pl-3 text-[10px] leading-relaxed text-slate-400 sm:text-xs">
-              5× lending policy
+              1.5× lending policy
             </p>
 
             <div className="mt-5 rounded-xl border border-cyan-400/20 bg-[#0b1115] p-4 shadow-[inset_3px_0_0_#22d3ee] sm:p-5">
@@ -377,12 +375,12 @@ export default function LandingPage() {
                   Available to borrow
                 </span>
                 <span className="shrink-0 rounded-full border border-cyan-400/20 bg-cyan-400/[0.08] px-2.5 py-1 text-[10px] font-bold text-cyan-300 sm:text-xs">
-                  5× · No collateral
+                  1.5× · No collateral
                 </span>
               </div>
 
               <p className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-                $26,000
+                $7,800
               </p>
             </div>
 
@@ -419,7 +417,7 @@ export default function LandingPage() {
                   Individual
                 </span>
                 <span className="text-3xl font-extrabold text-cyan-300">
-                  5×
+                  1.5×
                 </span>
               </div>
               <div className="mt-3 flex items-center justify-between">
@@ -434,8 +432,8 @@ export default function LandingPage() {
               <div className="mt-5 grid grid-cols-2 gap-2">
                 {[
                   ["Minimum balance", "$500"],
-                  ["Minimum loan", "$2,500"],
-                  ["Interest rate", "18% / month"],
+                  ["Minimum loan", "$750"],
+                  ["Interest rate", "10% / month"],
                   ["Duration", "14–30 days"],
                 ].map(([label, value]) => (
                   <div
@@ -472,7 +470,7 @@ export default function LandingPage() {
                   Business
                 </span>
                 <span className="text-3xl font-extrabold text-blue-300">
-                  10×
+                  3×
                 </span>
               </div>
               <div className="mt-3 flex items-center justify-between">
@@ -487,8 +485,8 @@ export default function LandingPage() {
               <div className="mt-5 grid grid-cols-2 gap-2">
                 {[
                   ["Minimum balance", "$10,000"],
-                  ["Minimum loan", "$100,000"],
-                  ["Interest rate", "12% · 10% · 8% / mo."],
+                  ["Minimum loan", "$30,000"],
+                  ["Interest rate", "9% · 7% · 5% / mo."],
                   ["Duration", "30–90 days"],
                 ].map(([label, value]) => (
                   <div
@@ -551,7 +549,7 @@ export default function LandingPage() {
               <span className="rounded-full bg-cyan-400/[0.09] px-3 py-1 text-[9px] font-bold text-cyan-300">
                 INDIVIDUAL
               </span>
-              <h3 className="mt-4 text-xl font-bold">18% per month</h3>
+              <h3 className="mt-4 text-xl font-bold">10% per month</h3>
               <p className="mt-1 text-xs text-slate-500">
                 Proposed rate for the individual facility.
               </p>
@@ -559,11 +557,11 @@ export default function LandingPage() {
               <div className="mt-6 space-y-5">
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
-                    What 18% per month means
+                    What 10% per month means
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
                     For every $100 borrowed, the base monthly interest charge
-                    would be $18 before any applicable compounding.
+                    would be $10 before any applicable compounding.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -600,7 +598,7 @@ export default function LandingPage() {
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
                     $500 qualifying balance in BEP-20 USDT. Proposed minimum
-                    individual loan: $2,500.
+                    individual loan: $750.
                   </p>
                 </div>
               </div>
@@ -610,7 +608,7 @@ export default function LandingPage() {
               <span className="rounded-full bg-blue-400/[0.09] px-3 py-1 text-[9px] font-bold text-blue-300">
                 BUSINESS
               </span>
-              <h3 className="mt-4 text-xl font-bold">8% – 12% per month</h3>
+              <h3 className="mt-4 text-xl font-bold">5% – 9% per month</h3>
               <p className="mt-1 text-xs text-slate-500">
                 Business pricing is subject to individual assessment.
               </p>
@@ -621,8 +619,8 @@ export default function LandingPage() {
                     What the tiers mean
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    12% / month if the facility is under $100,000 <br />
-                    10% / month from $100,000 to $249,999 <br /> 8% / month from
+                    9% / month if the facility is under $100,000 <br />
+                    7% / month from $100,000 to $249,999 <br /> 5% / month from
                     $250,000 and above
                     <br />
                     Larger facilities receive a lower monthly rate.
@@ -680,7 +678,7 @@ export default function LandingPage() {
               Individual loan — $10,000 for 30 days
             </h3>
             <p className="mt-2 text-xs leading-6 text-slate-400">
-              Illustrative figures using the actual 18% monthly rate with weekly
+              Illustrative figures using the actual 10% monthly rate with weekly
               compounding. Your live numbers appear on the review screen after
               you connect a wallet.s
             </p>
@@ -688,8 +686,8 @@ export default function LandingPage() {
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 ["Amount borrowed", "$10,000"],
-                ["Illustrative interest", "≈ $1,925"],
-                ["Total to repay", "≈ $11,925"],
+                ["Illustrative interest", "≈ $1,000"],
+                ["Total to repay", "≈ $11,000"],
               ].map(([label, value]) => (
                 <div
                   key={label}
@@ -709,7 +707,7 @@ export default function LandingPage() {
                   Day 7
                 </p>
                 <p className="mt-2 text-xs leading-6 text-slate-300">
-                  Pay 30% of the total due — about $3,578.
+                  Pay 30% of the total due — about $3,300.
                 </p>
               </div>
               <div className="rounded-xl border border-white/[0.05] bg-black/20 p-4">
@@ -717,13 +715,13 @@ export default function LandingPage() {
                   Day 30
                 </p>
                 <p className="mt-2 text-xs leading-6 text-slate-300">
-                  Pay the remaining balance — about $8,347 (the rest of the principal plus remaining interest).
+                  Pay the remaining balance — about $7,700 (the rest of the principal plus remaining interest).
                 </p>
               </div>
             </div>
 
             <p className="mt-3 text-[12px] leading-6 text-slate-400">
-              On a 14-day term the same $10,000 would cost roughly $856 in interest (total ≈ $10,856), because less time means less compounding. Business facilities use the same style of calculation with their own tiered rate and bi-weekly compounding; the exact interest and weekly interest-only amounts are shown before you confirm.
+              On a 14-day term the same $10,000 would cost roughly $500 in interest (total ≈ $10,500), because less time means less compounding. Business facilities use the same style of calculation with their own tiered rate and bi-weekly compounding; the exact interest and weekly interest-only amounts are shown before you confirm.
             </p>
           </div>
 
@@ -916,13 +914,13 @@ export default function LandingPage() {
                 className="flex h-48 w-48 items-center justify-center rounded-full"
                 style={{
                   background: `conic-gradient(#22d3ee ${
-                    multiplier === 5 ? 72 : 84
+                    multiplier === 1.5 ? 72 : 84
                   }%, #34383b 0)`,
                 }}
               >
                 <div className="flex h-40 w-40 flex-col items-center justify-center rounded-full bg-[#111516]">
                   <span className="text-4xl font-bold text-cyan-300">
-                    {multiplier}.0×
+                    {multiplier}×
                   </span>
                   <span className="mt-1 text-[9px] text-slate-400">
                     illustrative multiplier

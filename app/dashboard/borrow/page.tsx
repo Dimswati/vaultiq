@@ -22,7 +22,7 @@ const USDT_ABI = [
   },
 ] as const;
 
-const MONTHLY_INTEREST_RATE = 0.18;
+const MONTHLY_INTEREST_RATE = 0.1; // 10% monthly interest rate
 
 type LoanTerm = 14 | 30;
 

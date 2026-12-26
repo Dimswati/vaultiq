@@ -1,7 +1,7 @@
 import { formatUnits } from "viem";
 
 export const MINIMUM_BALANCE = 1;
-export const LOAN_MULTIPLIER = 5;
+export const LOAN_MULTIPLIER = 1.5;
 
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
