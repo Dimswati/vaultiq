@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccount, useReadContract } from "wagmi";
 import { formatUnits } from "viem";
-import { ShieldCheck, Wallet, AlertCircle, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, AlertCircle, CheckCircle2 } from "lucide-react";
 
 import { MINIMUM_BALANCE, LOAN_MULTIPLIER } from "@/config/utils";
 
