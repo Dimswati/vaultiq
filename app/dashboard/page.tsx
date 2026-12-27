@@ -10,7 +10,7 @@ import {
   formatToken,
   MINIMUM_BALANCE,
   LOAN_MULTIPLIER,
-} from "@/config/utils";
+} from "@/lib/utils";
 
 import {
   ShieldCheck,

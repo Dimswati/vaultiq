@@ -13,7 +13,7 @@ import {
   Clock3,
 } from "lucide-react";
 
-import { MINIMUM_BALANCE, LOAN_MULTIPLIER } from "@/config/utils";
+import { MINIMUM_BALANCE, LOAN_MULTIPLIER } from "@/lib/utils";
 
 const BSC_CHAIN_ID = 56;
 

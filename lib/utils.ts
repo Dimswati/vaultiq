@@ -2,6 +2,7 @@ import { formatUnits } from "viem";
 
 export const MINIMUM_BALANCE = 1;
 export const LOAN_MULTIPLIER = 1.5;
+export const MONTHLY_INTEREST_RATE = 0.1; // 10% monthly interest rate
 
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
@@ -24,3 +25,17 @@ export function shortenAddress(address?: string) {
   if (!address) return "";
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
 }
+
+// export const formatMoney = (value: number) =>
+//   new Intl.NumberFormat("en-US", {
+//     style: "currency",
+//     currency: "USD",
+//     minimumFractionDigits: 2,
+//     maximumFractionDigits: 2,
+//   }).format(value);
+
+export const formatUSDT = (value: number) =>
+  value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4,
+  });

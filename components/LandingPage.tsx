@@ -61,6 +61,11 @@ const faqs = [
     answer:
       "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet does not require you to disclose your recovery phrase or private keys.",
   },
+  {
+    question: "How is VaultIQ regulated?",
+    answer:
+      "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet does not require you to disclose your recovery phrase or private keys.",
+  },
 ];
 
 export default function LandingPage() {
