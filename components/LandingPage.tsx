@@ -39,12 +39,12 @@ const faqs = [
   {
     question: "Is there a minimum balance?",
     answer:
-      "Yes. Individual borrowing requires a minimum balance of 500 USD held in a single eligible asset. Business borrowing requires a minimum balance of 10,000 USD held in a single eligible asset. The lending service may apply additional eligibility criteria.",
+      "Yes. Individual borrowing requires a minimum balance of 100 USD held in a single eligible asset. Business borrowing requires a minimum balance of 5,000 USD held in a single eligible asset. The lending service may apply additional eligibility criteria.",
   },
   {
     question: "How is my borrowing limit calculated?",
     answer:
-      "Once your selected asset meets the 500 USD minimum balance, the lending service calculates your limit from the current account data, supported assets, market prices and the active lending policy",
+      "Once your selected asset meets the 100 USD minimum balance, the lending service calculates your limit from the current account data, supported assets, market prices and the active lending policy",
   },
   {
     question: "Do I need collateral?",
@@ -70,14 +70,14 @@ const faqs = [
 
 export default function LandingPage() {
   const [loanType, setLoanType] = useState<LoanType>("individual");
-  const [collateral, setCollateral] = useState(5200);
+  const [collateral, setCollateral] = useState(2100);
   const [duration, setDuration] = useState(30);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const isIndividual = loanType === "individual";
 
-  const minimumCollateral = isIndividual ? 500 : 10000;
+  const minimumCollateral = isIndividual ? 100 : 5000;
   const multiplier = isIndividual ? 1.5 : 3;
   const minimumDuration = isIndividual ? 14 : 30;
   const maximumDuration = isIndividual ? 30 : 90;
@@ -97,7 +97,7 @@ export default function LandingPage() {
 
   const changeLoanType = (type: LoanType) => {
     setLoanType(type);
-    setCollateral(type === "individual" ? 5200 : 20000);
+    setCollateral(type === "individual" ? 1200 : 10000);
     setDuration(type === "individual" ? 30 : 60);
   };
 
@@ -356,18 +356,18 @@ export default function LandingPage() {
               <span className="text-xs text-slate-300 sm:text-sm">
                 Eligible wallet balance
               </span>
-              <strong className="text-base sm:text-lg">$5,240</strong>
+              <strong className="text-base sm:text-lg">$1,240</strong>
             </div>
 
             <p className="mt-2 border-l border-white/10 pl-3 text-[10px] leading-relaxed text-slate-400 sm:text-xs">
-              Minimum $500 in eligible BEP-20 USDT
+              Minimum $100 in eligible BEP-20 USDT
             </p>
 
             <div className="mt-5 flex items-center justify-between gap-3">
               <span className="text-xs text-slate-300 sm:text-sm">
                 Qualifying balance
               </span>
-              <strong className="text-base sm:text-lg">$5,200</strong>
+              <strong className="text-base sm:text-lg">$1,200</strong>
             </div>
 
             <p className="mt-2 border-l border-white/10 pl-3 text-[10px] leading-relaxed text-slate-400 sm:text-xs">
@@ -385,7 +385,7 @@ export default function LandingPage() {
               </div>
 
               <p className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-                $7,800
+                $1,800
               </p>
             </div>
 
@@ -436,8 +436,8 @@ export default function LandingPage() {
 
               <div className="mt-5 grid grid-cols-2 gap-2">
                 {[
-                  ["Minimum balance", "$500"],
-                  ["Minimum loan", "$750"],
+                  ["Minimum balance", "$100"],
+                  ["Minimum loan", "$150"],
                   ["Interest rate", "10% / month"],
                   ["Duration", "14–30 days"],
                 ].map(([label, value]) => (
@@ -489,8 +489,8 @@ export default function LandingPage() {
 
               <div className="mt-5 grid grid-cols-2 gap-2">
                 {[
-                  ["Minimum balance", "$10,000"],
-                  ["Minimum loan", "$30,000"],
+                  ["Minimum balance", "$5,000"],
+                  ["Minimum loan", "$15,000"],
                   ["Interest rate", "9% · 7% · 5% / mo."],
                   ["Duration", "30–90 days"],
                 ].map(([label, value]) => (
@@ -602,8 +602,8 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $500 qualifying balance in BEP-20 USDT. Proposed minimum
-                    individual loan: $750.
+                    $100 qualifying balance in BEP-20 USDT. Proposed minimum
+                    individual loan: $150.
                   </p>
                 </div>
               </div>
@@ -666,8 +666,8 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $10,000 qualifying BEP-20 USDT balance and a proposed
-                    minimum business facility of $100,000.
+                    $5,000 qualifying BEP-20 USDT balance and a proposed
+                    minimum business facility of $15,000.
                   </p>
                 </div>
               </div>
@@ -771,7 +771,7 @@ export default function LandingPage() {
                 number: "3",
                 title: "See your indicative capacity",
                 description:
-                  "Your supported BEP-20 USDT balance on the BNB Smart Chain network is valued in USD and tested against the selected facility's minimum — $500 for individual borrowing, $10,000 for business.",
+                  "Your supported BEP-20 USDT balance on the BNB Smart Chain network is valued in USD and tested against the selected facility's minimum — $100 for individual borrowing, $5,000 for business.",
               },
               {
                 number: "4",
@@ -783,7 +783,7 @@ export default function LandingPage() {
                 number: "5",
                 title: "Submit an enquiry for review",
                 description:
-                  "After the engine calculates the three exact release amounts, approve tranche 1, then tranche 2, then tranche 3. Each approved release goes to the same connected wallet.",
+                  "After the engine calculates the three exact release amounts, approve tranche 1 and tranche 2. Each approved release goes to the same connected wallet.",
               },
             ].map((step) => (
               <div

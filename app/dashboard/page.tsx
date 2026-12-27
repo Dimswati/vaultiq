@@ -95,11 +95,11 @@ export default function DashboardPage() {
             </p>
 
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Welcome back.
+              {balance >= MINIMUM_BALANCE ? "Hey, Good News" : "Welcome Back"}
             </h2>
 
             <p className="mt-2 text-sm text-slate-400">
-              Here&apos;s an overview of your connected wallet.
+              {balance >= MINIMUM_BALANCE ? "Your wallet can qualify for a personal loan" : "Here&apos;s an overview of your connected wallet."}
             </p>
           </div>
 
@@ -174,7 +174,7 @@ export default function DashboardPage() {
                   href="/dashboard/borrow"
                   className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2 text-xs font-bold text-[#07100d] transition hover:bg-cyan-300"
                 >
-                  Borrow funds
+                  {balance >= MINIMUM_BALANCE ? "take loan" : "check eligibility"}
                   <ArrowUpRight size={15} />
                 </Link>
 
