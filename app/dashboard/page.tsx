@@ -174,7 +174,7 @@ export default function DashboardPage() {
                   href="/dashboard/borrow"
                   className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2 text-xs font-bold text-[#07100d] transition hover:bg-cyan-300"
                 >
-                  {balance >= MINIMUM_BALANCE ? "take loan" : "check eligibility"}
+                  {balance >= MINIMUM_BALANCE ? "Apply Loan" : "Check Eligibility"}
                   <ArrowUpRight size={15} />
                 </Link>
 

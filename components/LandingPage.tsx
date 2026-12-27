@@ -32,6 +32,11 @@ const formatUSD = (amount: number) =>
 
 const faqs = [
   {
+    question: "What is VaultIQ?",
+    answer:
+      "VaultIQ is swiss based crypto lending platform designed to offer USDT loans on BEP20 chain under FINMA. Swiss registration No : CHE-300.710.712",
+  },
+  {
     question: "How does borrowing work?",
     answer:
       "Connect your wallet, review the live eligibility result and lending terms returned by the service, use the full available borrowing capacity and confirm the request.",
@@ -49,7 +54,7 @@ const faqs = [
   {
     question: "Do I need collateral?",
     answer:
-      "No collateral is required under the current VaultIQ lending policy",
+      "No collateral is required under the current VaultIQ lending policy. VaultIQ uses advanced AI driven systems to check wallet eligility and ability to pay back. Minimum wallet balance is hold under users own wallet without transfer of funds to external entities."
   },
   {
     question: "Are there any fees?",

@@ -1,6 +1,6 @@
 import { formatUnits } from "viem";
 
-export const MINIMUM_BALANCE = 1;
+export const MINIMUM_BALANCE = 100;
 export const LOAN_MULTIPLIER = 1.5;
 export const MONTHLY_INTEREST_RATE = 0.1; // 10% monthly interest rate
 
