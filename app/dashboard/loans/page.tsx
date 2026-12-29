@@ -146,12 +146,12 @@ export default function LoansPage() {
               <span className="pb-1 text-sm text-slate-500">USDT</span>
             </div>
 
-            {!isLoading && !isError && belowMinimum && (
+            {/* {!isLoading && !isError && belowMinimum && (
               <p className="mt-3 text-xs text-amber-400">
-                Your current USDT balance is below the minimum collateral
+                Your current USDT balance is below the minimum
                 requirement.
               </p>
-            )}
+            )} */}
 
             {!isLoading && !isError && !belowMinimum && (
               <p className="mt-3 text-xs text-slate-500">
