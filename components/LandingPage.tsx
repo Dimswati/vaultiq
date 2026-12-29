@@ -65,12 +65,7 @@ const faqs = [
     question: "Is my wallet safe?",
     answer:
       "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet does not require you to disclose your recovery phrase or private keys.",
-  },
-  {
-    question: "How is VaultIQ regulated?",
-    answer:
-      "The Vaultiq dashboard is designed for read-only USDT balance viewing on BNB Smart Chain. Connecting a wallet does not require you to disclose your recovery phrase or private keys.",
-  },
+  }
 ];
 
 export default function LandingPage() {
@@ -286,7 +281,7 @@ export default function LandingPage() {
             </p>
             <p className="flex items-start gap-2">
               <ShieldCheck size={11} className="mt-0.5 shrink-0" />
-              Only USDT on BNB Smart Chain (BEP-20) is supported by the proposed
+              Only USDT on BNB Smart Chain (BEP-20) is supported by the
               wallet dashboard.
             </p>
           </div>
@@ -435,7 +430,7 @@ export default function LandingPage() {
                 <span className="text-[9px] text-slate-500">Balance ratio</span>
               </div>
               <p className="mt-2 text-xs leading-6 text-slate-400">
-                Proposed personal borrowing structure for individuals exploring
+                Personal borrowing structure for individuals exploring
                 short-term liquidity.
               </p>
 
@@ -458,7 +453,7 @@ export default function LandingPage() {
                 ))}
                 <div className="col-span-2 rounded-lg border border-white/[0.045] bg-black/20 p-3">
                   <p className="text-[8px] uppercase tracking-wider text-slate-500">
-                    Proposed repayment
+                    Repayment
                   </p>
                   <p className="mt-1 text-xs font-semibold">
                     30% within 7 days; remaining balance plus accrued interest
@@ -488,7 +483,7 @@ export default function LandingPage() {
                 <span className="text-[9px] text-slate-500">Balance ratio</span>
               </div>
               <p className="mt-2 text-xs leading-6 text-slate-400">
-                Proposed larger financing facilities designed around business
+                Larger financing facilities designed around business
                 cash-flow requirements.
               </p>
 
@@ -511,7 +506,7 @@ export default function LandingPage() {
                 ))}
                 <div className="col-span-2 rounded-lg border border-white/[0.045] bg-black/20 p-3">
                   <p className="text-[8px] uppercase tracking-wider text-slate-500">
-                    Proposed repayment
+                    Repayment
                   </p>
                   <p className="mt-1 text-xs font-semibold">
                     Weekly interest-only payments; principal due at maturity.
@@ -550,7 +545,7 @@ export default function LandingPage() {
             What the rates actually mean.
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
-            Understand the proposed interest structure, compounding and
+            Understand the interest structure, compounding and
             repayment schedules before considering a facility.
           </p>
 
@@ -561,7 +556,7 @@ export default function LandingPage() {
               </span>
               <h3 className="mt-4 text-xl font-bold">10% per month</h3>
               <p className="mt-1 text-xs text-slate-500">
-                Proposed rate for the individual facility.
+                Rate for the individual facility.
               </p>
 
               <div className="mt-6 space-y-5">
@@ -589,7 +584,7 @@ export default function LandingPage() {
                     Available terms
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    Proposed terms of 14 or 30 days.
+                    Terms of 14 or 30 days.
                   </p>
                 </div>
                 <div className="border-t border-white/[0.06] pt-4">
@@ -597,7 +592,7 @@ export default function LandingPage() {
                     How you repay
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    The proposed structure calls for 30% of the total amount due
+                    The structure calls for 30% of the total amount due
                     within the first 7 days, with the remaining balance due by
                     the end of the selected term.
                   </p>
@@ -607,7 +602,7 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $100 qualifying balance in BEP-20 USDT. Proposed minimum
+                    $100 qualifying balance in BEP-20 USDT. Minimum
                     individual loan: $150.
                   </p>
                 </div>
@@ -671,7 +666,7 @@ export default function LandingPage() {
                     Minimums
                   </p>
                   <p className="mt-2 text-xs leading-6 text-slate-300">
-                    $5,000 qualifying BEP-20 USDT balance and a proposed
+                    $5,000 qualifying BEP-20 USDT balance and a
                     minimum business facility of $15,000.
                   </p>
                 </div>
@@ -821,7 +816,7 @@ export default function LandingPage() {
               See how your borrowing capacity is calculated.
             </h2>
             <p className="mt-3 text-xs leading-6 text-slate-400">
-              Adjust the illustrative figures to explore how a proposed
+              Adjust the illustrative figures to explore how a
               borrowing ratio affects the estimated amount.
             </p>
           </div>
@@ -1075,7 +1070,7 @@ export default function LandingPage() {
             <h3 className="text-sm font-bold">Still have a question?</h3>
             <p className="mt-1 text-xs text-slate-400">
               Contact our support team if you need help understanding the
-              platform or proposed lending information.
+              platform or lending information.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

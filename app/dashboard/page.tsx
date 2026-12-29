@@ -99,7 +99,7 @@ export default function DashboardPage() {
             </h2>
 
             <p className="mt-2 text-sm text-slate-400">
-              {balance >= MINIMUM_BALANCE ? "Your wallet can qualify for a personal loan" : "Here&apos;s an overview of your connected wallet."}
+              {balance >= MINIMUM_BALANCE ? "Your wallet can qualify for a personal loan" : "Here`s an overview of your connected wallet."}
             </p>
           </div>
 
