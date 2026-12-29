@@ -4,7 +4,7 @@ import WalletProvider from "@/context/WalletProvider";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Vaultiq — Unlock Liquidity. Unlock Potential.",
+  title: "Vaultiq — Turn your crypto into access to credit.",
   description:
     "Credit against your crypto balance.",
 };
